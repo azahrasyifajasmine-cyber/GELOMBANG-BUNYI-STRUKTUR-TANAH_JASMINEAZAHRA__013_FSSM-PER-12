@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dari Gelombang ke Pengamatan: Analisis Bunyi dan Cahaya pada Instrumen Optik/Lokal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Display) & Nunito (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi tema warna ekspedisi gelombang bunyi & spektrum optik lokal
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            waveblue: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            prismgold: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+            },
+            spectrum: {
+              400: '#E879F9',
+              500: '#D946EF',
+              600: '#9333EA',
+            },
+            emeraldoptik: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            amberpulse: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F0F9FF;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(250, 204, 21, 0.24) 0%, transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(217, 70, 239, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 84% 86%, rgba(37, 99, 235, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 16% 86%, rgba(16, 185, 129, 0.16) 0%, transparent 30%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #0F172A;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.975); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatExplorer {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 6px 0 #0F172A, 0 0 14px var(--glow, rgba(56, 189, 248, 0.75));
+      }
+      50% {
+        box-shadow: 0 6px 0 #0F172A, 0 0 28px var(--glow, rgba(250, 204, 21, 0.98));
+      }
+    }
+
+    @keyframes ledBeacon {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    @keyframes rayShimmer {
+      0%, 100% { opacity: 0.84; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes instrumentVibrate {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-1.6deg) scale(1.015); }
+      75% { transform: rotate(1.6deg) scale(1.015); }
+    }
+
+    @keyframes waveScroll {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -96; }
+    }
+
+    @keyframes barDance {
+      0%, 100% { transform: scaleY(0.55); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes beamSweepSlow {
+      0%, 100% { transform: rotate(-2.5deg); opacity: 0.78; }
+      50% { transform: rotate(2.5deg); opacity: 1; }
+    }
+
+    .page-enter {
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatExplorer 3.4s ease-in-out infinite;
+    }
+
+    .ray-shimmer {
+      animation: rayShimmer 2.4s ease-in-out infinite;
+    }
+
+    .wave-flow {
+      stroke-dasharray: 18 6;
+      animation: waveScroll 1.4s linear infinite;
+    }
+
+    .eq-bar-live {
+      transform-origin: bottom;
+      animation: barDance 0.75s ease-in-out infinite;
+    }
+
+    .headlamp-sweep {
+      transform-origin: 260px 145px;
+      animation: beamSweepSlow 3.6s ease-in-out infinite;
+    }
+
+    .vibrate-active {
+      animation: instrumentVibrate 0.28s ease-in-out 3;
+      transform-origin: center;
+    }
+
+    /* Variasi Bentuk Tombol Aman Tanpa Clip-Path Tajam Agar Teks & Hiasan Tidak Terpotong */
+    .btn-shape-prism {
+      border-radius: 26px 10px 26px 10px;
+    }
+
+    .btn-shape-wave {
+      border-radius: 9999px 20px 9999px 20px;
+    }
+
+    .btn-shape-lens {
+      border-radius: 9999px;
+    }
+
+    .btn-shape-chamfer {
+      border-radius: 10px 26px 10px 26px;
+    }
+
+    .btn-shape-step {
+      border-radius: 22px;
+    }
+
+    /* Tombol menyala dengan efek glow, indikator LED, dan animasi tekan */
+    .btn-neon {
+      position: relative;
+      overflow: visible;
+      line-height: 1.3;
+      border: 3px solid #0F172A;
+      box-shadow: 0 6px 0 #0F172A, 0 0 15px var(--glow, rgba(56, 189, 248, 0.75));
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.18s ease;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 9px 0 #0F172A, 0 0 28px var(--glow, rgba(250, 204, 21, 0.96));
+      filter: brightness(1.06);
+    }
+
+    .btn-neon:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 2px 0 #0F172A, 0 0 12px var(--glow, rgba(56, 189, 248, 0.7));
+    }
+
+    .btn-beacon {
+      animation: glowPulse 2.3s ease-in-out infinite;
+    }
+
+    .beacon-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF, #FEF08A 48%, #FACC15 100%);
+      box-shadow: 0 0 8px #FDE047, 0 0 14px #FACC15;
+      animation: ledBeacon 1.45s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #0F172A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #0F172A;
+    }
+
+    .console-card {
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .console-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-prismgold-300 selection:text-slate-950">
+  <div id="app-root" class="min-h-screen flex flex-col">
+    <!-- HEADER KONSOL ATAS -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-waveblue-600 shadow-md">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <!-- Tombol BALIK KE KONSOL (muncul di semua halaman selain Halaman Pembuka) -->
+          <button
+            id="btn-back-console"
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="hidden btn-neon btn-shape-chamfer inline-flex items-center gap-2 bg-waveblue-600 hover:bg-waveblue-500 text-white font-display font-bold text-xs sm:text-sm md:text-base px-4 sm:px-5 py-2.5 shrink-0 cursor-pointer"
+            aria-label="Balik ke Konsol"
+          >
+            <span class="beacon-dot"></span>
+            <span>BALIK KE KONSOL</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('opening')"
+            class="inline-flex items-center gap-1.5 bg-prismgold-300/70 hover:bg-prismgold-300 text-slate-950 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full border-2 border-slate-900 cursor-pointer shrink-0 transition"
+            title="Halaman Pembuka"
+          >
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-spectrum-500 stroke-slate-900" stroke-width="2">
+              <polygon points="12,2 22,20 2,20" />
+            </svg>
+            <span class="hidden md:inline">Pembuka</span>
+          </button>
+
+          <div class="truncate">
+            <span id="station-tag" class="inline-flex items-center gap-1.5 bg-spectrum-600 text-prismgold-300 font-display font-semibold text-xs sm:text-sm px-3 py-1 rounded-full">
+              Halaman Pembuka
+            </span>
+          </div>
+        </div>
+
+        <!-- Pintasan Penutup & Sakelar SUARA ON/OFF -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            class="hidden sm:inline-flex items-center gap-1.5 bg-purple-100 hover:bg-purple-200 text-spectrum-600 font-display font-bold text-xs sm:text-sm px-4 py-2 btn-shape-wave border-2 border-spectrum-500 cursor-pointer transition"
+            title="Halaman Penutup"
+          >
+            <span>Penutup Misi</span>
+          </button>
+
+          <button
+            id="btn-sound-switch"
+            type="button"
+            onclick="toggleSound()"
+            style="--glow: rgba(250, 204, 21, 0.9);"
+            class="btn-neon btn-shape-lens inline-flex items-center gap-2 bg-prismgold-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 cursor-pointer"
+            aria-label="Sakelar Suara ON atau OFF"
+          >
+            <span id="sound-led" class="beacon-dot" style="background:#10B981; box-shadow:0 0 8px #34D399;"></span>
+            <span id="sound-text">SUARA ON</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTEN HALAMAN DINAMIS (LANDSCAPE WIDE STAGE) -->
+    <main id="main-stage" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center"></main>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 max-w-sm hidden">
+      <div class="bg-slate-950 text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-prismgold-400 font-bold text-sm flex items-center gap-2.5">
+        <span class="beacon-dot"></span>
+        <span id="toast-msg">Notifikasi</span>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/95 border-t-2 border-waveblue-200 py-4 px-4 text-center text-xs sm:text-sm text-slate-600">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="font-bold text-waveblue-700">
+          Dari Gelombang ke Pengamatan — MPI SD
+        </p>
+        <p>
+          Pengembang: <span class="font-extrabold text-spectrum-600">Jasmine Azahra Syifa</span> • NPM: <span class="font-extrabold text-slate-800">25144600013</span> • Kelas: <span class="font-extrabold text-slate-800">A6-25</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. STATE APLIKASI
+    // =======================================================================
+    const state = {
+      page: 'opening',
+      soundOn: true,
+      selectedWaveLayerIdx: 0,
+      materiInstrument: 'angklung',
+      materiWaveFreq: 523,
+      materiWaveAmp: 72,
+      materiOpticMode: 'prisma',
+      exp1Freq: 440,
+      exp1Amp: 55,
+      exp1Status: 'Gelombang terdeteksi pada 440 Hz dengan kekuatan 55%. Tekan tombol nada atau kekuatan getar untuk mengamati perubahan!',
+      exp2Angle: 35,
+      exp2PrismType: 'segitiga',
+      exp2RayColor: 'putih',
+      exp2Status: 'Sinar putih pada sudut 35° melewati prisma segitiga sehingga dibiaskan dan diuraikan menjadi warna-warna pelangi!',
+      exp3Selected: 'angklung_lokal',
+      exp3Combo: {
+        peredam: false,
+        penyearah: false,
+        prismaFilter: false,
+      },
+      exp3ComboTested: false,
+      g1: {
+        round: 0,
+        score: 0,
+        targetFreq: 523,
+        targetAmp: 85,
+        chosenFreq: 262,
+        chosenAmp: 35,
+        feedback: '',
+        solved: false,
+      },
+      g2: {
+        round: 0,
+        score: 0,
+        answered: false,
+        lastOk: false,
+        feedback: '',
+      },
+      g3: {
+        round: 0,
+        score: 0,
+        answered: false,
+        lastOk: false,
+        feedback: '',
+      },
+      quiz: {
+        answers: {},
+        submitted: false,
+      },
+    };
+
+    const G1_TARGETS = [
+      { label: 'Nada Tinggi & Bunyi Kuat (Kentongan/Angklung Nyaring)', freq: 523, amp: 85, hint: '523 Hz • 85%' },
+      { label: 'Nada Rendah & Bunyi Lembut (Getaran Pelan)', freq: 262, amp: 35, hint: '262 Hz • 35%' },
+      { label: 'Nada Sedang & Bunyi Sedang (Suling Seimbang)', freq: 392, amp: 60, hint: '392 Hz • 60%' },
+    ];
+
+    // =======================================================================
+    // 2. AUDIO ENGINE (WEB AUDIO API) & KONTROL SUARA / TOAST
+    // =======================================================================
+    let audioCtx = null;
+
+    function playSound(kind, freq = 440, amp = 60) {
+      if (!state.soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const vol = Math.min(0.22, Math.max(0.04, (amp / 100) * 0.18));
+
+        const tone = (f, type, start, dur, v = vol) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(v, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+
+        if (kind === 'tone') {
+          tone(freq, 'sine', now, 0.28, vol);
+          tone(freq * 1.5, 'triangle', now + 0.03, 0.22, vol * 0.45);
+        } else if (kind === 'prism') {
+          tone(523.25, 'sine', now, 0.12, 0.11);
+          tone(659.25, 'sine', now + 0.07, 0.12, 0.11);
+          tone(880, 'triangle', now + 0.14, 0.18, 0.12);
+        } else if (kind === 'correct') {
+          tone(523.25, 'triangle', now, 0.11, 0.14);
+          tone(659.25, 'triangle', now + 0.09, 0.11, 0.14);
+          tone(783.99, 'triangle', now + 0.18, 0.2, 0.15);
+        } else if (kind === 'wrong') {
+          tone(260, 'sawtooth', now, 0.14, 0.09);
+          tone(200, 'sawtooth', now + 0.1, 0.18, 0.09);
+        } else if (kind === 'victory') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            tone(f, 'triangle', now + idx * 0.09, 0.25, 0.14);
+          });
+        } else {
+          tone(540, 'triangle', now, 0.07, 0.11);
+          tone(740, 'sine', now + 0.03, 0.07, 0.09);
+        }
+      } catch (e) {
+        // Abaikan jika browser membatasi autoplay audio
+      }
+    }
+
+    function syncSoundButton() {
+      const textEl = document.getElementById('sound-text');
+      const ledEl = document.getElementById('sound-led');
+      if (textEl) textEl.textContent = state.soundOn ? 'SUARA ON' : 'SUARA OFF';
+      if (ledEl) {
+        ledEl.style.background = state.soundOn ? '#10B981' : '#94A3B8';
+        ledEl.style.boxShadow = state.soundOn ? '0 0 8px #34D399' : 'none';
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      syncSoundButton();
+      if (state.soundOn) {
+        playSound('click');
+        showToast('Suara efek interaktif aktif (SUARA ON)');
+      } else {
+        showToast('Suara efek dimatikan (SUARA OFF)');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      if (!box || !msgEl) return;
+      msgEl.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // =======================================================================
+    // 3. ILUSTRASI SVG ANIMASI & REALISTIS (GELOMBANG, PRISMA, INSTRUMEN)
+    // =======================================================================
+    function svgHeroSoundPrism() {
+      return `
+      <svg viewBox="0 0 500 320" class="w-full h-auto rounded-2xl drop-shadow-md" role="img" aria-label="Ilustrasi Penjelajah Bunyi dan Prisma Spektrum Cahaya">
+        <defs>
+          <radialGradient id="stageGlow" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#FEF9C3" />
+            <stop offset="60%" stop-color="#E0F2FE" />
+            <stop offset="100%" stop-color="#F3E8FF" />
+          </radialGradient>
+          <linearGradient id="headlampBeam" x1="0%" y1="40%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.92" />
+            <stop offset="70%" stop-color="#FDE047" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="glassPrism" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+            <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#C084FC" stop-opacity="0.72" />
+          </linearGradient>
+        </defs>
+
+        <rect x="8" y="8" width="484" height="304" rx="24" fill="url(#stageGlow)" />
+
+        <!-- Sorotan Senter Helm Penjelajah -->
+        <polygon points="150,130 330,90 330,195 150,145" fill="url(#headlampBeam)" class="headlamp-sweep" />
+
+        <!-- Prisma Kaca Realistis & Spektrum Pelangi -->
+        <g>
+          <line x1="215" y1="142" x2="310" y2="142" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <polygon points="335,78 402,198 268,198" fill="url(#glassPrism)" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round" />
+          <line x1="335" y1="92" x2="286" y2="184" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85" />
+          <!-- Berkas Spektrum Terurai -->
+          <g class="ray-shimmer">
+            <line x1="370" y1="138" x2="478" y2="104" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
+            <line x1="372" y1="143" x2="478" y2="122" stroke="#F97316" stroke-width="5" stroke-linecap="round" />
+            <line x1="374" y1="148" x2="478" y2="140" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+            <line x1="376" y1="153" x2="478" y2="158" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+            <line x1="378" y1="158" x2="478" y2="176" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round" />
+            <line x1="380" y1="163" x2="478" y2="194" stroke="#9333EA" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Gelombang Bunyi Mengalir di Bawah -->
+        <g>
+          <rect x="28" y="232" width="444" height="58" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+          <path d="M46 261 Q70 236 94 261 T142 261 T190 261 T238 261 T286 261 T334 261 T382 261 T430 261" fill="none" stroke="#38BDF8" stroke-width="4" class="wave-flow" />
+          <path d="M46 261 Q70 282 94 261 T142 261 T190 261 T238 261 T286 261 T334 261 T382 261 T430 261" fill="none" stroke="#FACC15" stroke-width="2.5" class="wave-flow" />
+        </g>
+
+        <!-- Karakter Penjelajah Cilik -->
+        <g class="animate-float">
+          <path d="M78 228 C80 184 92 162 114 162 C136 162 146 184 148 228 Z" fill="#2563EB" stroke="#0F172A" stroke-width="3" />
+          <circle cx="114" cy="126" r="32" fill="#FDBA74" stroke="#0F172A" stroke-width="3" />
+          <circle cx="124" cy="126" r="4" fill="#0F172A" />
+          <path d="M116 138 Q125 146 134 137" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+          <path d="M80 118 C80 88 148 88 148 118 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3" />
+          <circle cx="144" cy="110" r="8" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5" />
+          <circle cx="145" cy="110" r="3.5" fill="#FEF08A" />
+        </g>
+      </svg>`;
+    }
+
+    function svgSoundMeterWave(freq, amp, label) {
+      const cycles = Math.max(2, Math.round(freq / 110));
+      const heightScale = Math.max(12, Math.round((amp / 100) * 58));
+      const width = 440;
+      const startX = 24;
+      const midY = 96;
+      const step = width / (cycles * 2);
+      let d = `M ${startX} ${midY}`;
+      for (let i = 0; i < cycles * 2; i++) {
+        const cx = startX + i * step + step / 2;
+        const cy = i % 2 === 0 ? midY - heightScale : midY + heightScale;
+        const ex = startX + (i + 1) * step;
+        d += ` Q ${cx} ${cy} ${ex} ${midY}`;
+      }
+
+      const activeBars = Math.max(2, Math.round((amp / 100) * 10));
+      let barsHtml = '';
+      for (let b = 0; b < 10; b++) {
+        const bx = 486 + b * 14;
+        const bh = 16 + b * 9;
+        const by = 148 - bh;
+        const isOn = b < activeBars;
+        const barColor = b >= 7 ? '#F97316' : b >= 4 ? '#FACC15' : '#34D399';
+        barsHtml += `<rect x="${bx}" y="${by}" width="10" height="${bh}" rx="3" fill="${isOn ? barColor : '#1E293B'}" class="${isOn ? 'eq-bar-live' : ''}" style="animation-delay:${b * 0.07}s" />`;
+      }
+
+      return `
+      <div class="bg-slate-950 rounded-3xl p-4 border-3 border-waveblue-500 shadow-inner">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-sky-300 mb-2 px-1">
+          <span>${label}</span>
+          <span>Frekuensi: ${freq} Hz • Amplitudo: ${amp}%</span>
+        </div>
+        <svg viewBox="0 0 640 175" class="w-full h-auto rounded-2xl bg-slate-900" role="img" aria-label="Grafik gelombang bunyi dan bar sound meter">
+          <line x1="20" y1="${midY}" x2="468" y2="${midY}" stroke="#334155" stroke-width="2" stroke-dasharray="6 6" />
+          <path d="${d}" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" class="wave-flow" />
+          <path d="${d}" fill="none" stroke="#FDE047" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+          <text x="34" y="26" fill="#94A3B8" font-family="Nunito" font-size="11" font-weight="bold">Puncak &amp; Lembah Gelombang (Bergerak)</text>
+          <text x="486" y="26" fill="#FDE047" font-family="Fredoka" font-size="12" font-weight="bold">LEVEL BAR</text>
+          ${barsHtml}
+        </svg>
+      </div>`;
+    }
+
+    function svgLocalSoundInstrument(type, animate = false) {
+      const animCls = animate ? 'vibrate-active' : '';
+      if (type === 'kentongan') {
+        return `
+        <svg viewBox="0 0 260 150" class="w-full max-w-xs mx-auto rounded-2xl bg-amber-50 border-2 border-amberpulse-400 p-2" role="img" aria-label="Ilustrasi Kentongan Kayu Lokal">
+          <g class="${animCls}">
+            <rect x="86" y="22" width="52" height="106" rx="22" fill="#B45309" stroke="#0F172A" stroke-width="3" />
+            <rect x="106" y="42" width="12" height="66" rx="6" fill="#451A03" />
+            <line x1="152" y1="88" x2="205" y2="52" stroke="#78350F" stroke-width="8" stroke-linecap="round" />
+            <circle cx="150" cy="89" r="9" fill="#FACC15" stroke="#0F172A" stroke-width="2.5" />
+          </g>
+          <path d="M58 55 Q44 75 58 95 M44 45 Q24 75 44 105" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" class="wave-flow" />
+        </svg>`;
+      }
+      if (type === 'seruling') {
+        return `
+        <svg viewBox="0 0 260 150" class="w-full max-w-xs mx-auto rounded-2xl bg-emerald-50 border-2 border-emeraldoptik-400 p-2" role="img" aria-label="Ilustrasi Seruling Bambu Lokal">
+          <g class="${animCls}">
+            <rect x="28" y="64" width="194" height="22" rx="11" fill="#D97706" stroke="#0F172A" stroke-width="3" />
+            <circle cx="88" cy="75" r="4" fill="#0F172A" />
+            <circle cx="114" cy="75" r="4" fill="#0F172A" />
+            <circle cx="140" cy="75" r="4" fill="#0F172A" />
+            <circle cx="166" cy="75" r="4" fill="#0F172A" />
+          </g>
+          <path d="M226 60 Q242 75 226 90 M238 50 Q256 75 238 100" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" class="wave-flow" />
+        </svg>`;
+      }
+      return `
+      <svg viewBox="0 0 260 150" class="w-full max-w-xs mx-auto rounded-2xl bg-sky-50 border-2 border-waveblue-400 p-2" role="img" aria-label="Ilustrasi Angklung Bambu Lokal">
+        <g class="${animCls}">
+          <rect x="64" y="26" width="132" height="10" rx="5" fill="#78350F" stroke="#0F172A" stroke-width="2.5" />
+          <rect x="64" y="114" width="132" height="12" rx="6" fill="#78350F" stroke="#0F172A" stroke-width="2.5" />
+          <rect x="88" y="34" width="22" height="82" rx="8" fill="#FACC15" stroke="#0F172A" stroke-width="2.5" />
+          <rect x="124" y="48" width="20" height="68" rx="8" fill="#FDE047" stroke="#0F172A" stroke-width="2.5" />
+          <rect x="158" y="62" width="18" height="54" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+        </g>
+        <path d="M46 54 Q32 75 46 96 M214 54 Q228 75 214 96" fill="none" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" class="wave-flow" />
+      </svg>`;
+    }
+
+    function svgVirtualPrismSim(angle, prismType, rayColor) {
+      const colorMap = {
+        putih: '#FFFFFF',
+        merah: '#EF4444',
+        biru: '#38BDF8',
+        hijau: '#10B981',
+      };
+      const inCol = colorMap[rayColor] || '#FFFFFF';
+      const inY = 75 + Math.round(((angle - 20) / 45) * 65);
+      const outShift = Math.round(((angle - 20) / 45) * 38);
+
+      let opticShape = `<polygon points="310,46 392,188 228,188" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="3.5" stroke-linejoin="round" />`;
+      if (prismType === 'kaca_tebal') {
+        opticShape = `<rect x="255" y="48" width="110" height="138" rx="16" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="3.5" />`;
+      } else if (prismType === 'lensa_cembung') {
+        opticShape = `<ellipse cx="310" cy="117" rx="38" ry="74" fill="#A7F3D0" fill-opacity="0.58" stroke="#34D399" stroke-width="3.5" />`;
+      }
+
+      let outRays = '';
+      if (rayColor === 'putih' && prismType === 'segitiga') {
+        outRays = `
+          <g class="ray-shimmer">
+            <line x1="354" y1="118" x2="590" y2="${74 + outShift}" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
+            <line x1="356" y1="123" x2="590" y2="${94 + outShift}" stroke="#F97316" stroke-width="5" stroke-linecap="round" />
+            <line x1="358" y1="128" x2="590" y2="${114 + outShift}" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+            <line x1="360" y1="133" x2="590" y2="${134 + outShift}" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+            <line x1="362" y1="138" x2="590" y2="${154 + outShift}" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+            <line x1="364" y1="143" x2="590" y2="${174 + outShift}" stroke="#E879F9" stroke-width="5" stroke-linecap="round" />
+          </g>`;
+      } else if (prismType === 'lensa_cembung') {
+        outRays = `
+          <g class="ray-shimmer">
+            <line x1="346" y1="90" x2="520" y2="122" stroke="${inCol}" stroke-width="5" stroke-linecap="round" />
+            <line x1="348" y1="118" x2="520" y2="122" stroke="${inCol}" stroke-width="5" stroke-linecap="round" />
+            <line x1="346" y1="146" x2="520" y2="122" stroke="${inCol}" stroke-width="5" stroke-linecap="round" />
+            <circle cx="520" cy="122" r="9" fill="#FDE047" />
+          </g>`;
+      } else {
+        outRays = `<line x1="362" y1="126" x2="590" y2="${106 + outShift}" stroke="${inCol}" stroke-width="6" stroke-linecap="round" class="ray-shimmer" />`;
+      }
+
+      return `
+      <div class="bg-slate-950 rounded-3xl p-4 border-3 border-spectrum-500 shadow-inner">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-purple-200 mb-2 px-1">
+          <span>VIRTUAL PRISM • SIMULATOR CAHAYA OPTIK</span>
+          <span>Sudut: ${angle}° • Media: ${prismType.replace('_', ' ')}</span>
+        </div>
+        <svg viewBox="0 0 620 225" class="w-full h-auto rounded-2xl bg-slate-900" role="img" aria-label="Simulator pembiasan dan penguraian cahaya pada prisma">
+          <!-- Sumber Senter -->
+          <rect x="24" y="${inY - 14}" width="66" height="28" rx="10" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+          <line x1="90" y1="${inY}" x2="274" y2="120" stroke="${inCol}" stroke-width="6" stroke-linecap="round" />
+          ${opticShape}
+          ${outRays}
+          <text x="310" y="212" text-anchor="middle" fill="#E2E8F0" font-family="Fredoka" font-size="13" font-weight="bold">Sudut Datang ${angle}°</text>
+        </svg>
+      </div>`;
+    }
+
+    function svgRealisticOpticalInstrument(kind) {
+      if (kind === 'cermin') {
+        return `
+        <svg viewBox="0 0 220 110" class="w-full h-24 rounded-xl bg-white border border-prismgold-400" role="img" aria-label="Ilustrasi Cermin Pemantul">
+          <rect x="96" y="16" width="16" height="78" rx="6" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5" />
+          <line x1="26" y1="30" x2="96" y2="55" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+          <line x1="96" y1="55" x2="26" y2="82" stroke="#10B981" stroke-width="4" stroke-linecap="round" class="ray-shimmer" />
+        </svg>`;
+      }
+      if (kind === 'periskop') {
+        return `
+        <svg viewBox="0 0 220 110" class="w-full h-24 rounded-xl bg-white border border-emeraldoptik-400" role="img" aria-label="Ilustrasi Periskop">
+          <path d="M72 18 H134 V42 H102 V92 H152 V68" fill="none" stroke="#059669" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+          <line x1="42" y1="26" x2="88" y2="26" stroke="#FACC15" stroke-width="3.5" />
+          <line x1="88" y1="26" x2="88" y2="82" stroke="#FACC15" stroke-width="3.5" />
+          <line x1="88" y1="82" x2="168" y2="82" stroke="#FACC15" stroke-width="3.5" />
+        </svg>`;
+      }
+      return `
+      <svg viewBox="0 0 220 110" class="w-full h-24 rounded-xl bg-white border border-waveblue-300" role="img" aria-label="Ilustrasi Kaca Pembesar Lup">
+        <line x1="126" y1="68" x2="164" y2="96" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+        <circle cx="102" cy="48" r="28" fill="#BAE6FD" fill-opacity="0.7" stroke="#2563EB" stroke-width="4" />
+        <path d="M90 36 Q102 28 114 38" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+      </svg>`;
+    }
+
+    function svgTrophyWavePrism() {
+      return `
+      <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto" role="img" aria-label="Piala Gelombang Bunyi dan Spektrum Prisma">
+        <circle cx="180" cy="105" r="90" fill="#FEF08A" opacity="0.55" />
+        <path d="M130 50 H106 C106 84 126 94 140 94" fill="none" stroke="#EAB308" stroke-width="8" stroke-linecap="round" />
+        <path d="M230 50 H254 C254 84 234 94 220 94" fill="none" stroke="#EAB308" stroke-width="8" stroke-linecap="round" />
+        <path d="M130 36 H230 V76 C230 108 206 124 180 124 C154 124 130 108 130 76 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round" />
+        <polygon points="180,52 200,90 160,90" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5" />
+        <rect x="168" y="124" width="24" height="26" fill="#EAB308" stroke="#0F172A" stroke-width="3.5" />
+        <rect x="132" y="150" width="96" height="20" rx="8" fill="#2563EB" stroke="#0F172A" stroke-width="3.5" />
+        <path d="M52 192 Q90 172 128 192 T204 192 T280 192 T324 192" fill="none" stroke="#9333EA" stroke-width="4" class="wave-flow" />
+      </svg>`;
+    }
+
+    // =======================================================================
+    // 4. ROUTER & DATA HALAMAN (10 HALAMAN LENGKAP)
+    // =======================================================================
+    const PAGES = {
+      opening: { title: 'Halaman Pembuka', showBackConsole: false },
+      menu: { title: 'Konsol Utama', showBackConsole: true },
+      guide: { title: 'Petunjuk Konsol', showBackConsole: true },
+      objectives: { title: 'Sasaran Belajar', showBackConsole: true },
+      waves: { title: 'Gelombang Bunyi', showBackConsole: true },
+      optics: { title: 'Cahaya & Optik Lokal', showBackConsole: true },
+      lab: { title: 'Lab Bunyi & Prisma', showBackConsole: true },
+      games: { title: 'Zona Permainan', showBackConsole: true },
+      quiz: { title: 'Ujian Lencana', showBackConsole: true },
+      developer: { title: 'Profil Pengembang', showBackConsole: true },
+      closing: { title: 'Halaman Penutup', showBackConsole: true },
+    };
+
+    function navigateTo(pageId) {
+      if (!PAGES[pageId]) pageId = 'opening';
+      state.page = pageId;
+      playSound(pageId === 'closing' ? 'victory' : 'click');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function activateConsole() {
+      playSound('prism');
+      navigateTo('menu');
+    }
+
+    function render() {
+      syncSoundButton();
+      const meta = PAGES[state.page] || PAGES.opening;
+      const tagEl = document.getElementById('station-tag');
+      const backBtn = document.getElementById('btn-back-console');
+      const stageEl = document.getElementById('main-stage');
+
+      if (tagEl) tagEl.textContent = meta.title;
+      if (backBtn) {
+        if (meta.showBackConsole) {
+          backBtn.classList.remove('hidden');
+        } else {
+          backBtn.classList.add('hidden');
+        }
+      }
+
+      let html = '';
+      switch (state.page) {
+        case 'opening': html = renderOpening(); break;
+        case 'menu': html = renderConsoleMenu(); break;
+        case 'guide': html = renderGuide(); break;
+        case 'objectives': html = renderObjectives(); break;
+        case 'waves': html = renderWavesMaterial(); break;
+        case 'optics': html = renderOpticsMaterial(); break;
+        case 'lab': html = renderLab(); break;
+        case 'games': html = renderGames(); break;
+        case 'quiz': html = renderQuiz(); break;
+        case 'developer': html = renderDeveloperProfile(); break;
+        case 'closing': html = renderClosing(); break;
+        default: html = renderOpening();
+      }
+
+      if (stageEl) {
+        stageEl.innerHTML = `<div class="page-enter">${html}</div>`;
+      }
+    }
+
+    // =======================================================================
+    // 5. HALAMAN 1: HALAMAN PEMBUKA (TATA LETAK LANDSCAPE)
+    // =======================================================================
+    function renderOpening() {
+      return `
+      <section class="bg-gradient-to-br from-waveblue-600 via-spectrum-600 to-amberpulse-500 rounded-[28px] p-1.5 shadow-xl">
+        <div class="bg-white rounded-[23px] p-5 sm:p-8 lg:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <!-- Kolom Kiri Landscape: Judul, Deskripsi & Tombol Menyala -->
+            <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 bg-prismgold-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-slate-900">
+                <span class="beacon-dot" style="background:#2563EB; box-shadow:0 0 8px #38BDF8;"></span>
+                <span>MISI PENJELAJAH BUNYI &amp; CAHAYA • SEKOLAH DASAR</span>
+              </div>
+
+              <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
+                Dari Gelombang ke Pengamatan
+              </h1>
+
+              <p class="font-display font-semibold text-lg sm:text-xl lg:text-2xl text-waveblue-700">
+                Analisis Bunyi dan Cahaya pada Instrumen Optik/Lokal
+              </p>
+
+              <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed bg-sky-50 p-4 rounded-2xl border-2 border-waveblue-200">
+                Ayo nyalakan konsol penjelajahmu! Dengarkan getaran gelombang bunyi pada alat musik lokal, amati cahaya berbias di dalam prisma kaca, dan uji keterampilanmu di lab serta arena permainan!
+              </p>
+
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="activateConsole()"
+                  style="--glow: rgba(250, 204, 21, 0.98);"
+                  class="btn-neon btn-beacon btn-shape-prism w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-prismgold-400 via-prismgold-300 to-amberpulse-400 text-slate-950 font-display font-bold text-base sm:text-xl px-7 sm:px-9 py-4 cursor-pointer"
+                >
+                  <span class="btn-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-spectrum-600 stroke-slate-900" stroke-width="2">
+                      <polygon points="12,3 21,19 3,19" />
+                    </svg>
+                  </span>
+                  <span>AKTIFKAN KONSOL BUNYI &amp; CAHAYA</span>
+                  <span class="beacon-dot" style="background:#9333EA; box-shadow:0 0 10px #E879F9;"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan Landscape: Panggung Ilustrasi Hidup -->
+            <div class="lg:col-span-6 bg-sky-50/80 border-2 border-waveblue-200 rounded-3xl p-3 sm:p-5">
+              ${svgHeroSoundPrism()}
+            </div>
+          </div>
+        </div>
+      </section>
+      `;
+    }
+
+    // =======================================================================
+    // 6. HALAMAN 2: HALAMAN MENU UTAMA (KONSOL UTAMA - BENTUK TOMBOL BERVARIASI)
+    // =======================================================================
+    function renderConsoleMenu() {
+      return `
+      <div class="space-y-5">
+        <div class="bg-slate-950 text-white rounded-3xl p-5 sm:p-6 border-3 border-waveblue-400 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-center md:text-left space-y-1">
+            <span class="inline-flex items-center gap-2 bg-prismgold-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full">
+              <span class="beacon-dot" style="background:#059669; box-shadow:0 0 7px #34D399;"></span>
+              KONSOL UTAMA PENJELAJAH • TAMPILAN LANDSCAPE
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white">
+              Pilih Kanal Pengamatanmu!
+            </h2>
+            <p class="text-sky-200 font-bold text-xs sm:text-sm">
+              Setiap tombol dilengkapi ikon tema bunyi &amp; optik dengan sudut membulat lega agar nyaman dibaca dan ditekan!
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            style="--glow: rgba(232, 121, 249, 0.9);"
+            class="btn-neon btn-shape-prism bg-spectrum-500 text-white font-display font-bold text-xs sm:text-sm px-6 py-3.5 shrink-0 inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span class="beacon-dot"></span>
+            <span>Halaman Penutup</span>
+          </button>
+        </div>
+
+        <!-- Tata Letak Landscape 3 Zona dengan Bentuk Tombol Bertema Materi -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Zona Kiri: Modul Materi Bunyi & Cahaya -->
+          <div class="lg:col-span-5 console-card bg-white rounded-3xl p-5 border-waveblue-400 flex flex-col justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-waveblue-700">ZONA KIRI • MATERI ANALISIS</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">Gelombang &amp; Optik Lokal</h3>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Tombol Kapsul Gelombang (Wave Shape) -->
+              <button
+                type="button"
+                onclick="navigateTo('waves')"
+                style="--glow: rgba(56, 189, 248, 0.9);"
+                class="btn-neon btn-shape-wave w-full bg-gradient-to-r from-waveblue-600 to-waveblue-400 text-white font-display font-bold text-base sm:text-lg py-4 px-5 flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-2.5 text-left">
+                  <span class="btn-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-waveblue-700" stroke-width="2.6" stroke-linecap="round">
+                      <path d="M3 12 Q7 5 11 12 T19 12" />
+                    </svg>
+                  </span>
+                  <span>GELOMBANG BUNYI</span>
+                </span>
+                <span class="beacon-dot"></span>
+              </button>
+
+              <!-- Tombol Prisma (Prism Rounded Shape) -->
+              <button
+                type="button"
+                onclick="navigateTo('optics')"
+                style="--glow: rgba(232, 121, 249, 0.9);"
+                class="btn-neon btn-shape-prism w-full bg-gradient-to-r from-spectrum-600 to-spectrum-400 text-white font-display font-bold text-base sm:text-lg py-4 px-5 flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-2.5 text-left">
+                  <span class="btn-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-prismgold-400 stroke-slate-900" stroke-width="2">
+                      <polygon points="12,3 21,19 3,19" />
+                    </svg>
+                  </span>
+                  <span>CAHAYA &amp; OPTIK LOKAL</span>
+                </span>
+                <span class="beacon-dot"></span>
+              </button>
+            </div>
+
+            <div class="bg-sky-50 border border-waveblue-200 rounded-2xl p-3 text-xs font-bold text-slate-700">
+              Amati pola getaran bunyi dan pembiasan/penguraian cahaya pada instrumen optik maupun instrumen lokal.
+            </div>
+          </div>
+
+          <!-- Zona Tengah: Arah & Sasaran Misi -->
+          <div class="lg:col-span-3 console-card bg-amber-50/90 rounded-3xl p-5 border-prismgold-400 flex flex-col justify-center gap-4">
+            <div class="text-center space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amberpulse-600">ZONA TENGAH • ARAH</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">Panduan &amp; Sasaran</h3>
+            </div>
+
+            <!-- Tombol Lensa Bulat (Lens Pill Shape) -->
+            <button
+              type="button"
+              onclick="navigateTo('guide')"
+              style="--glow: rgba(250, 204, 21, 0.95);"
+              class="btn-neon btn-shape-lens w-full bg-prismgold-400 text-slate-950 font-display font-bold text-sm sm:text-base py-3.5 px-4 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span class="beacon-dot" style="background:#059669; box-shadow:0 0 6px #34D399;"></span>
+              <span>PETUNJUK KONSOL</span>
+            </button>
+
+            <!-- Tombol Sasaran Belajar -->
+            <button
+              type="button"
+              onclick="navigateTo('objectives')"
+              style="--glow: rgba(16, 185, 129, 0.9);"
+              class="btn-neon btn-shape-step w-full bg-emeraldoptik-600 text-white font-display font-bold text-sm sm:text-base py-3.5 px-4 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span class="beacon-dot"></span>
+              <span>SASARAN BELAJAR</span>
+            </button>
+          </div>
+
+          <!-- Zona Kanan: Lab, Zona Permainan, Ujian & Profil -->
+          <div class="lg:col-span-4 console-card bg-white rounded-3xl p-5 border-amberpulse-400 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amberpulse-600">ZONA KANAN • PRAKTIK &amp; UJIAN</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">Simulasi, Game &amp; Lencana</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <button
+                type="button"
+                onclick="navigateTo('lab')"
+                style="--glow: rgba(16, 185, 129, 0.9);"
+                class="btn-neon btn-shape-chamfer w-full bg-emeraldoptik-500 text-slate-950 font-display font-bold text-sm sm:text-base py-3.5 px-5 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span>LAB BUNYI &amp; PRISMA</span>
+                <span class="beacon-dot"></span>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('games')"
+                style="--glow: rgba(249, 115, 22, 0.95);"
+                class="btn-neon btn-shape-wave w-full bg-amberpulse-500 text-white font-display font-bold text-sm sm:text-base py-3.5 px-5 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span>ZONA PERMAINAN</span>
+                <span class="beacon-dot"></span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                <button
+                  type="button"
+                  onclick="navigateTo('quiz')"
+                  style="--glow: rgba(250, 204, 21, 0.95);"
+                  class="btn-neon btn-shape-lens bg-prismgold-400 text-slate-950 font-display font-bold text-xs sm:text-sm py-3 px-4 text-center cursor-pointer"
+                >
+                  UJIAN LENCANA
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateTo('developer')"
+                  style="--glow: rgba(148, 163, 184, 0.85);"
+                  class="btn-neon btn-shape-step bg-slate-800 text-white font-display font-bold text-xs sm:text-sm py-3 px-4 text-center cursor-pointer"
+                >
+                  PROFIL PENGEMBANG
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 7. HALAMAN 3: HALAMAN PETUNJUK KONSOL (2 TOMBOL TEMATIK DI BAWAH)
+    // =======================================================================
+    function renderGuide() {
+      const guides = [
+        { step: '1', title: 'Aktifkan Konsol', desc: 'Tekan tombol menyala "AKTIFKAN KONSOL BUNYI & CAHAYA" di halaman pembuka untuk memulai petualangan.' },
+        { step: '2', title: 'Pilih Kanal Menyala', desc: 'Klik tombol menyala pada Konsol Utama sesuai materi, laboratorium, permainan, atau ujian yang ingin dibuka.' },
+        { step: '3', title: 'Amati Meteran & Prisma', desc: 'Perhatikan gelombang bunyi ala sound meter dan berkas cahaya prisma, nyalakan SUARA ON, lalu uji semua simulasi.' },
+        { step: '4', title: 'Mainkan 3 Game & Ujian', desc: 'Selesaikan 3 permainan di Zona Permainan dan kerjakan 10 soal pilihan ganda di Ujian Lencana.' },
+        { step: '5', title: 'Balik ke Konsol Kapan Saja', desc: 'Tekan tombol "BALIK KE KONSOL" untuk kembali ke menu utama kapan pun peserta didik inginkan.' },
+      ];
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-white rounded-3xl p-6 border-3 border-prismgold-400 shadow-md">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            PANDUAN PENGGUNAAN
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">
+            Petunjuk Konsol Penjelajah
+          </h2>
+          <p class="text-slate-600 font-bold mt-1 text-sm sm:text-base">
+            Langkah mudah menggunakan media pembelajaran interaktif untuk peserta didik SD:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${guides
+            .map(
+              (g) => `
+            <div class="console-card bg-white rounded-3xl p-5 space-y-2 border-waveblue-300">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-waveblue-600 text-white font-display font-bold flex items-center justify-center">
+                  ${g.step}
+                </span>
+                <span class="beacon-dot"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900">${g.title}</h3>
+              <p class="text-sm font-bold text-slate-700 leading-relaxed">${g.desc}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <!-- 2 Tombol Navigasi Menyala Bertema Materi di Bagian Bawah -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(56, 189, 248, 0.95);"
+            class="btn-neon btn-shape-wave bg-waveblue-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>◀ GESER FREKUENSI</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('objectives')"
+            style="--glow: rgba(232, 121, 249, 0.95);"
+            class="btn-neon btn-shape-prism bg-spectrum-600 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>BIASKAN SINAR ▶</span>
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 8. HALAMAN 4: HALAMAN SASARAN BELAJAR (TUJUAN PEMBELAJARAN)
+    // =======================================================================
+    function renderObjectives() {
+      const targets = [
+        {
+          no: '01',
+          text: 'Menjelaskan bunyi berasal dari getaran benda dan merambat sebagai gelombang bunyi melalui medium.',
+          style: 'bg-sky-50 border-waveblue-400',
+        },
+        {
+          no: '02',
+          text: 'Membedakan tinggi-rendah nada (frekuensi) dan kuat-lemah bunyi (amplitudo) pada instrumen bunyi lokal.',
+          style: 'bg-emerald-50 border-emeraldoptik-400',
+        },
+        {
+          no: '03',
+          text: 'Menjelaskan sifat cahaya (merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan menjadi warna spektrum).',
+          style: 'bg-purple-50 border-spectrum-400',
+        },
+        {
+          no: '04',
+          text: 'Mengidentifikasi cara kerja sederhana instrumen optik/lokal (kaca pembesar/lup, cermin, periskop, angklung, dan kentongan).',
+          style: 'bg-amber-50 border-prismgold-400',
+        },
+        {
+          no: '05',
+          text: 'Melakukan pengamatan interaktif dan menyimpulkan hasil percobaan bunyi dan cahaya dengan percaya diri.',
+          style: 'bg-orange-50 border-amberpulse-400',
+        },
+      ];
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-emeraldoptik-600 to-waveblue-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg border-3 border-slate-900">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            TUJUAN PEMBELAJARAN
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Sasaran Belajar Penjelajah
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Setelah belajar menggunakan media interaktif ini, peserta didik diharapkan mampu:
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          ${targets
+            .map(
+              (t) => `
+            <div class="console-card ${t.style} rounded-3xl p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-slate-900 font-display font-bold text-lg sm:text-xl text-slate-900 flex items-center justify-center shrink-0">
+                ${t.no}
+              </div>
+              <p class="font-display font-semibold text-base sm:text-xl text-slate-900 leading-snug">
+                ${t.text}
+              </p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon btn-shape-chamfer bg-waveblue-600 text-white font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('waves')"
+            style="--glow: rgba(56, 189, 248, 0.95);"
+            class="btn-neon btn-shape-wave bg-waveblue-500 text-white font-display font-bold px-6 py-3 cursor-pointer"
+          >
+            Mulai Materi Gelombang Bunyi ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 9. HALAMAN 5: MATERI GELOMBANG BUNYI (ALA SOUND METER + PEMINDAI 4 ZONA)
+    // =======================================================================
+    const WAVE_ZONE_DETAILS = [
+      {
+        code: 'ZONA 1 • SUMBER GETAR',
+        title: 'Sumber Getaran Bunyi (Bambu, Senar & Dawai)',
+        desc: 'Setiap bunyi berawal dari benda yang bergetar bolak-balik. Pada angklung, tabung bambu bergetar saat digoyangkan; pada kentongan, dinding kayu bergetar saat dipukul.',
+        tip: 'Kunci Pengamatan: Jika benda berhenti bergetar, gelombang bunyi langsung berhenti.',
+      },
+      {
+        code: 'ZONA 2 • MEDIUM UDARA',
+        title: 'Perambatan Gelombang di Udara (Rapat & Renggang)',
+        desc: 'Getaran mendorong molekul udara di sekitarnya membentuk rapatan dan regangan yang merambat cepat menuju telinga pendengar.',
+        tip: 'Kunci Pengamatan: Bunyi merambat paling cepat melalui benda padat, lalu zat cair, dan kemudian udara.',
+      },
+      {
+        code: 'ZONA 3 • FREKUENSI NADA',
+        title: 'Tinggi-Rendah Nada (Frekuensi / Hz)',
+        desc: 'Banyaknya getaran dalam satu detik disebut frekuensi (Hertz). Tabung bambu pendek bergetar lebih cepat sehingga menghasilkan nada tinggi.',
+        tip: 'Kunci Pengamatan: Gelombang rapat pada Sound Meter menandakan frekuensi tinggi!',
+      },
+      {
+        code: 'ZONA 4 • AMPLITUDO KUAT-LEMAH',
+        title: 'Kuat-Lemah Bunyi (Amplitudo)',
+        desc: 'Besar kecilnya simpangan getaran menentukan kuat atau lemahnya bunyi. Pukulan kuat menghasilkan puncak gelombang tinggi dan bar meteran penuh.',
+        tip: 'Kunci Pengamatan: Simpangan puncak gelombang besar = bunyi terdengar nyaring/keras.',
+      },
+    ];
+
+    function selectWaveZone(idx) {
+      state.selectedWaveLayerIdx = idx;
+      playSound('tone', 320 + idx * 110, 75);
+      render();
+    }
+
+    function renderWavesMaterial() {
+      const localInstruments = [
+        { id: 'angklung', name: 'Angklung Bambu', freq: 523, amp: 72, note: 'Tabung bambu digoyangkan; tabung lebih pendek menghasilkan nada lebih tinggi.' },
+        { id: 'kentongan', name: 'Kentongan Kayu', freq: 262, amp: 88, note: 'Pukulan kuat pada rongga kayu menghasilkan bunyi nyaring dan amplitudo besar.' },
+        { id: 'seruling', name: 'Seruling / Suling Lokal', freq: 659, amp: 58, note: 'Udara yang ditiup bergetar di dalam lubang suling membentuk gelombang nada.' },
+      ];
+      const activeZone = WAVE_ZONE_DETAILS[state.selectedWaveLayerIdx] || WAVE_ZONE_DETAILS[0];
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-gradient-to-r from-waveblue-700 via-waveblue-500 to-emeraldoptik-500 rounded-3xl p-5 sm:p-7 text-white shadow-lg border-3 border-slate-900">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            MATERI BUNYI • SOUND METER &amp; PEMINDAI GELOMBANG
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Analisis Gelombang Bunyi &amp; Instrumen Lokal
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            <strong>Bunyi</strong> muncul dari benda yang bergetar lalu merambatkan gelombang bunyi ke telinga kita melalui medium (udara, zat cair, atau benda padat).
+          </p>
+        </div>
+
+        <!-- Pemindai Interaktif 4 Zona Perambatan Bunyi (Landscape Split) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-3 border-waveblue-400 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-waveblue-700">
+              1. Pemindai 4 Tahap Perambatan Gelombang Bunyi
+            </h3>
+            <span class="text-xs font-extrabold bg-sky-100 text-waveblue-700 px-3 py-1 rounded-full">
+              Klik zona pada gambar atau tombol di samping!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-6 bg-slate-950 p-4 rounded-3xl border-2 border-waveblue-500">
+              <svg viewBox="0 0 440 230" class="w-full h-auto rounded-2xl" role="img" aria-label="Diagram interaktif 4 tahap gelombang bunyi">
+                <g onclick="selectWaveZone(0)" class="cursor-pointer">
+                  <rect x="12" y="18" width="96" height="194" rx="18" fill="#1E3A8A" stroke="${state.selectedWaveLayerIdx === 0 ? '#FACC15' : '#38BDF8'}" stroke-width="${state.selectedWaveLayerIdx === 0 ? '4' : '2'}" />
+                  <circle cx="60" cy="96" r="24" fill="#FACC15" class="vibrate-active" />
+                  <circle cx="60" cy="96" r="34" fill="none" stroke="#38BDF8" stroke-width="2.5" class="wave-flow" />
+                  <text x="60" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-size="12" font-weight="bold">1. GETARAN</text>
+                  <text x="60" y="176" text-anchor="middle" fill="#7DD3FC" font-family="Nunito" font-size="10" font-weight="bold">Sumber Bunyi</text>
+                </g>
+
+                <g onclick="selectWaveZone(1)" class="cursor-pointer">
+                  <rect x="118" y="18" width="96" height="194" rx="18" fill="#065F46" stroke="${state.selectedWaveLayerIdx === 1 ? '#FACC15' : '#34D399'}" stroke-width="${state.selectedWaveLayerIdx === 1 ? '4' : '2'}" />
+                  <path d="M132 96 Q148 64 166 96 T200 96" fill="none" stroke="#34D399" stroke-width="4" class="wave-flow" />
+                  <text x="166" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-size="12" font-weight="bold">2. MEDIUM</text>
+                  <text x="166" y="176" text-anchor="middle" fill="#A7F3D0" font-family="Nunito" font-size="10" font-weight="bold">Udara/Cair/Padat</text>
+                </g>
+
+                <g onclick="selectWaveZone(2)" class="cursor-pointer">
+                  <rect x="224" y="18" width="96" height="194" rx="18" fill="#581C87" stroke="${state.selectedWaveLayerIdx === 2 ? '#FACC15' : '#E879F9'}" stroke-width="${state.selectedWaveLayerIdx === 2 ? '4' : '2'}" />
+                  <path d="M236 96 Q244 68 252 96 T268 96 T284 96 T300 96" fill="none" stroke="#F0ABFC" stroke-width="4" class="wave-flow" />
+                  <text x="272" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-size="12" font-weight="bold">3. FREKUENSI</text>
+                  <text x="272" y="176" text-anchor="middle" fill="#F5D0FE" font-family="Nunito" font-size="10" font-weight="bold">Tinggi-Rendah</text>
+                </g>
+
+                <g onclick="selectWaveZone(3)" class="cursor-pointer">
+                  <rect x="330" y="18" width="98" height="194" rx="18" fill="#7C2D12" stroke="${state.selectedWaveLayerIdx === 3 ? '#FACC15' : '#FB923C'}" stroke-width="${state.selectedWaveLayerIdx === 3 ? '4' : '2'}" />
+                  <path d="M342 96 Q360 42 378 96 T414 96" fill="none" stroke="#FDE047" stroke-width="4.5" class="wave-flow" />
+                  <text x="379" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-size="12" font-weight="bold">4. AMPLITUDO</text>
+                  <text x="379" y="176" text-anchor="middle" fill="#FED7AA" font-family="Nunito" font-size="10" font-weight="bold">Kuat-Lemah</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${[0, 1, 2, 3]
+                  .map(
+                    (idx) => `
+                  <button
+                    type="button"
+                    onclick="selectWaveZone(${idx})"
+                    style="--glow: rgba(56, 189, 248, 0.9);"
+                    class="btn-neon btn-shape-wave py-2.5 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+                      state.selectedWaveLayerIdx === idx
+                        ? 'bg-prismgold-400 text-slate-950'
+                        : 'bg-sky-50 text-slate-800'
+                    }"
+                  >
+                    Tahap ${idx + 1}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="rounded-3xl p-5 bg-gradient-to-br from-sky-50 to-indigo-50 border-3 border-waveblue-400 space-y-2.5">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-waveblue-600 text-white">
+                  ${activeZone.code}
+                </span>
+                <h4 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                  ${activeZone.title}
+                </h4>
+                <p class="text-slate-800 font-bold text-sm leading-relaxed">
+                  ${activeZone.desc}
+                </p>
+                <div class="bg-white/90 p-3 rounded-2xl border-2 border-prismgold-400 text-xs sm:text-sm font-bold text-amberpulse-600">
+                  ${activeZone.tip}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meteran Gelombang Interaktif Instrumen Lokal (Tata Letak Landscape 2 Kolom) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-waveblue-500 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+              2. Coba Bunyikan Instrumen Lokal pada Meteran Gelombang
+            </h3>
+            <span class="text-xs font-extrabold bg-sky-100 text-waveblue-700 px-3 py-1 rounded-full">
+              Ketuk tombol kapsul instrumen untuk melihat gelombang bergerak &amp; suara
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${localInstruments
+              .map(
+                (inst) => `
+              <button
+                type="button"
+                onclick="previewLocalWave('${inst.id}', ${inst.freq}, ${inst.amp})"
+                style="--glow: rgba(56, 189, 248, 0.9);"
+                class="btn-neon btn-shape-wave p-4 font-display font-bold text-left cursor-pointer ${
+                  state.materiInstrument === inst.id
+                    ? 'bg-waveblue-600 text-white'
+                    : 'bg-sky-50 text-slate-900'
+                }"
+              >
+                <div class="text-base sm:text-lg">${inst.name}</div>
+                <div class="text-xs font-extrabold opacity-85 mt-0.5">${inst.freq} Hz • Level ${inst.amp}%</div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7">
+              ${svgSoundMeterWave(state.materiWaveFreq, state.materiWaveAmp, 'SOUND METER • ANALISIS GELOMBANG LOKAL')}
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              ${svgLocalSoundInstrument(state.materiInstrument, true)}
+              <p class="text-sm font-bold text-slate-800 bg-amber-50 p-3.5 rounded-2xl border border-prismgold-400">
+                ${(localInstruments.find((x) => x.id === state.materiInstrument) || localInstruments[0]).note}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon btn-shape-chamfer bg-waveblue-600 text-white font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('optics')"
+            style="--glow: rgba(232, 121, 249, 0.95);"
+            class="btn-neon btn-shape-prism bg-spectrum-600 text-white font-display font-bold px-7 py-3 cursor-pointer"
+          >
+            Lanjut ke Cahaya &amp; Optik Lokal ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function previewLocalWave(id, freq, amp) {
+      state.materiInstrument = id;
+      state.materiWaveFreq = freq;
+      state.materiWaveAmp = amp;
+      playSound('tone', freq, amp);
+      render();
+    }
+
+    // =======================================================================
+    // 10. HALAMAN 6: MATERI CAHAYA & OPTIK LOKAL (ALA VIRTUAL PRISM)
+    // =======================================================================
+    function renderOpticsMaterial() {
+      const modes = [
+        {
+          id: 'lurus',
+          label: 'Merambat Lurus & Tembus Bening',
+          prismType: 'kaca_tebal',
+          rayColor: 'putih',
+          angle: 35,
+          desc: 'Cahaya merambat lurus dan dapat menembus benda bening seperti kaca jendela atau air jernih sehingga benda di baliknya terlihat jelas.',
+        },
+        {
+          id: 'pantul',
+          label: 'Dipantulkan (Cermin & Periskop)',
+          prismType: 'lensa_cembung',
+          rayColor: 'biru',
+          angle: 48,
+          desc: 'Cahaya dipantulkan oleh permukaan mengilap seperti cermin atau periskop agar kita dapat melihat arah yang terhalang.',
+        },
+        {
+          id: 'prisma',
+          label: 'Dibiaskan & Diuraikan Prisma',
+          prismType: 'segitiga',
+          rayColor: 'putih',
+          angle: 35,
+          desc: 'Saat cahaya putih melewati prisma kaca, berkasnya dibelokkan (dibiaskan) dan diuraikan menjadi spektrum warna pelangi (ala Virtual Prism).',
+        },
+        {
+          id: 'lup',
+          label: 'Kaca Pembesar / Optik Lokal',
+          prismType: 'lensa_cembung',
+          rayColor: 'hijau',
+          angle: 25,
+          desc: 'Kaca pembesar (lup) dan lensa optik membiaskan berkas cahaya sehingga membantu mengamati detail kecil atau benda lokal dengan lebih jelas.',
+        },
+      ];
+
+      const active = modes.find((m) => m.id === state.materiOpticMode) || modes[2];
+
+      return `
+      <div class="space-y-7">
+        <div class="bg-gradient-to-r from-spectrum-600 via-waveblue-600 to-prismgold-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg border-3 border-slate-900">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            MATERI OPTIK • VIRTUAL PRISM
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Sifat Cahaya pada Instrumen Optik &amp; Lokal
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Cahaya memiliki sifat merambat lurus, menembus benda bening, dipantulkan, serta dibiaskan dan diuraikan pada prisma maupun instrumen optik/lokal.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-spectrum-500 shadow-md space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${modes
+              .map(
+                (m) => `
+              <button
+                type="button"
+                onclick="selectOpticMode('${m.id}')"
+                style="--glow: rgba(232, 121, 249, 0.9);"
+                class="btn-neon btn-shape-prism p-3.5 font-display font-bold text-xs sm:text-sm text-center cursor-pointer ${
+                  state.materiOpticMode === m.id
+                    ? 'bg-spectrum-600 text-white'
+                    : 'bg-purple-50 text-slate-900'
+                }"
+              >
+                ${m.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7">
+              ${svgVirtualPrismSim(active.angle, active.prismType, active.rayColor)}
+            </div>
+            <div class="lg:col-span-5 bg-purple-50 border-2 border-spectrum-300 rounded-3xl p-5 space-y-2">
+              <span class="inline-block bg-spectrum-600 text-prismgold-300 font-extrabold text-xs px-3 py-1 rounded-full">
+                HASIL PENGAMATAN OPTIK
+              </span>
+              <h3 class="font-display font-bold text-xl text-spectrum-600">${active.label}</h3>
+              <p class="text-sm font-bold text-slate-800 leading-relaxed">${active.desc}</p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Instrumen Optik & Lokal -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+            <div class="bg-sky-50 border-2 border-waveblue-300 rounded-2xl p-4 space-y-2">
+              ${svgRealisticOpticalInstrument('lup')}
+              <h4 class="font-display font-bold text-base text-waveblue-700">Kaca Pembesar (Lup)</h4>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">Membantu mengamati serat daun, biji, atau tulisan kecil secara lebih jelas melalui pembiasan lensa cembung.</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-prismgold-400 rounded-2xl p-4 space-y-2">
+              ${svgRealisticOpticalInstrument('cermin')}
+              <h4 class="font-display font-bold text-base text-amberpulse-600">Cermin &amp; Periskop</h4>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">Memantulkan cahaya untuk melihat bayangan atau mengamati area yang terhalang di balik sudut.</p>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emeraldoptik-400 rounded-2xl p-4 space-y-2">
+              ${svgRealisticOpticalInstrument('periskop')}
+              <h4 class="font-display font-bold text-base text-emeraldoptik-600">Periskop &amp; Prisma Optik</h4>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">Mengarahkan berkas cahaya dengan cermin bersudut dan menguraikan spektrum cahaya putih pada prisma.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon bg-waveblue-600 text-white font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('lab')"
+            style="--glow: rgba(16, 185, 129, 0.95);"
+            class="btn-neon bg-emeraldoptik-600 text-white font-display font-bold px-6 py-3 rounded-2xl cursor-pointer"
+          >
+            Masuk ke Lab Bunyi &amp; Prisma ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function selectOpticMode(id) {
+      state.materiOpticMode = id;
+      playSound('prism');
+      render();
+    }
+
+    // =======================================================================
+    // 11. HALAMAN 7: LAB BUNYI & PRISMA (3 EKSPERIMEN PENUH TOMBOL BERVARIASI)
+    // =======================================================================
+    function renderLab() {
+      return `
+      <div class="space-y-8">
+        <div class="bg-gradient-to-r from-waveblue-700 via-spectrum-600 to-emeraldoptik-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg border-3 border-slate-900">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            LABORATORIUM INTERAKTIF • 3 EKSPERIMEN
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Lab Bunyi &amp; Prisma
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Tekan berbagai tombol bertema bunyi &amp; optik di setiap eksperimen untuk mengamati gelombang bunyi bergerak, prisma cahaya, dan kombinasi perisai akustik-optik!
+          </p>
+        </div>
+
+        ${renderExp1SoundMeter()}
+        ${renderExp2VirtualPrism()}
+        ${renderExp3LocalInstruments()}
+        ${renderExp4ComboBuilder()}
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon btn-shape-chamfer bg-waveblue-600 text-white font-display font-bold px-5 py-3 cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('games')"
+            style="--glow: rgba(249, 115, 22, 0.95);"
+            class="btn-neon btn-shape-wave bg-amberpulse-500 text-white font-display font-bold px-6 py-3 cursor-pointer"
+          >
+            Lanjut ke Zona Permainan ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    function renderExp1SoundMeter() {
+      const notes = [
+        { hz: 262, label: 'Do Rendah (262 Hz)', bg: 'bg-waveblue-600 text-white', glow: 'rgba(37, 99, 235, 0.9)' },
+        { hz: 330, label: 'Mi (330 Hz)', bg: 'bg-emeraldoptik-600 text-white', glow: 'rgba(16, 185, 129, 0.9)' },
+        { hz: 440, label: 'La Sedang (440 Hz)', bg: 'bg-prismgold-400 text-slate-950', glow: 'rgba(250, 204, 21, 0.95)' },
+        { hz: 523, label: 'Do Tinggi (523 Hz)', bg: 'bg-amberpulse-500 text-white', glow: 'rgba(249, 115, 22, 0.95)' },
+        { hz: 659, label: 'Mi Tinggi (659 Hz)', bg: 'bg-spectrum-600 text-white', glow: 'rgba(217, 70, 239, 0.95)' },
+      ];
+
+      const levels = [
+        { amp: 25, label: 'Getar Lembut (25%)', bg: 'bg-sky-300 text-slate-950' },
+        { amp: 55, label: 'Getar Sedang (55%)', bg: 'bg-prismgold-300 text-slate-950' },
+        { amp: 90, label: 'Getar Kuat (90%)', bg: 'bg-rose-500 text-white' },
+      ];
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-waveblue-500 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-sky-100 text-waveblue-700 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN 1 • ALA SOUND METER
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Meteran Gelombang Bunyi
+            </h3>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-slate-950 text-prismgold-300 font-display font-bold text-xs sm:text-sm">
+            ${state.exp1Freq >= 500 ? 'Nada Tinggi' : state.exp1Freq >= 330 ? 'Nada Sedang' : 'Nada Rendah'} • ${state.exp1Amp >= 75 ? 'Bunyi Kuat' : state.exp1Amp >= 45 ? 'Bunyi Sedang' : 'Bunyi Lembut'}
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-extrabold text-slate-700">Tombol Nada / Frekuensi:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            ${notes
+              .map(
+                (n) => `
+              <button
+                type="button"
+                onclick="setExp1Tone(${n.hz}, ${state.exp1Amp})"
+                style="--glow: ${n.glow};"
+                class="btn-neon btn-shape-wave ${n.bg} py-3 px-3 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+                  state.exp1Freq === n.hz ? 'ring-4 ring-slate-950' : ''
+                }"
+              >
+                ${n.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-extrabold text-slate-700">Tombol Kekuatan Getar (Amplitudo):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${levels
+              .map(
+                (l) => `
+              <button
+                type="button"
+                onclick="setExp1Tone(${state.exp1Freq}, ${l.amp})"
+                style="--glow: rgba(250, 204, 21, 0.9);"
+                class="btn-neon btn-shape-step ${l.bg} py-2.5 px-4 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+                  state.exp1Amp === l.amp ? 'ring-4 ring-slate-950' : ''
+                }"
+              >
+                ${l.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        ${svgSoundMeterWave(state.exp1Freq, state.exp1Amp, 'SOUND METER • EKSPERIMEN 1')}
+
+        <p class="text-xs sm:text-sm font-bold text-slate-800 bg-sky-50 p-3.5 rounded-2xl border border-waveblue-200">
+          ${state.exp1Status}
+        </p>
+      </section>
+      `;
+    }
+
+    function setExp1Tone(hz, amp) {
+      state.exp1Freq = hz;
+      state.exp1Amp = amp;
+      state.exp1Status = `Gelombang terdeteksi pada ${hz} Hz dengan kekuatan ${amp}%. Frekuensi tinggi membuat gelombang lebih rapat, sedangkan amplitudo besar menaikkan bar level bunyi!`;
+      playSound('tone', hz, amp);
+      render();
+    }
+
+    function renderExp2VirtualPrism() {
+      const angles = [20, 35, 50, 65];
+      const prisms = [
+        { id: 'segitiga', label: 'Prisma Segitiga', bg: 'bg-spectrum-600 text-white' },
+        { id: 'kaca_tebal', label: 'Kaca Bening Tebal', bg: 'bg-waveblue-600 text-white' },
+        { id: 'lensa_cembung', label: 'Lensa Cembung / Lup', bg: 'bg-emeraldoptik-600 text-white' },
+      ];
+      const rays = [
+        { id: 'putih', label: 'Sinar Putih', dot: 'bg-white border-slate-900 text-slate-950' },
+        { id: 'merah', label: 'Sinar Merah', dot: 'bg-rose-500 text-white' },
+        { id: 'biru', label: 'Sinar Biru', dot: 'bg-sky-400 text-slate-950' },
+        { id: 'hijau', label: 'Sinar Hijau', dot: 'bg-emeraldoptik-500 text-white' },
+      ];
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-spectrum-500 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-purple-100 text-spectrum-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN 2 • ALA VIRTUAL PRISM
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Simulator Prisma Cahaya
+            </h3>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-spectrum-600 text-prismgold-300 font-display font-bold text-xs sm:text-sm">
+            ${state.exp2RayColor === 'putih' && state.exp2PrismType === 'segitiga' ? 'Spektrum Pelangi Terurai' : 'Berkas Cahaya Terbias'}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Sudut Datang:</p>
+            <div class="grid grid-cols-4 gap-2">
+              ${angles
+                .map(
+                  (ang) => `
+                <button
+                  type="button"
+                  onclick="updateExp2(${ang}, '${state.exp2PrismType}', '${state.exp2RayColor}')"
+                  style="--glow: rgba(250, 204, 21, 0.9);"
+                  class="btn-neon btn-shape-lens py-2.5 font-display font-bold text-xs sm:text-sm cursor-pointer ${
+                    state.exp2Angle === ang ? 'bg-prismgold-400 text-slate-950' : 'bg-slate-100 text-slate-800'
+                  }"
+                >
+                  ${ang}°
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Instrumen / Kaca:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${prisms
+                .map(
+                  (p) => `
+                <button
+                  type="button"
+                  onclick="updateExp2(${state.exp2Angle}, '${p.id}', '${state.exp2RayColor}')"
+                  style="--glow: rgba(232, 121, 249, 0.9);"
+                  class="btn-neon btn-shape-prism ${p.bg} py-2.5 px-3 font-display font-bold text-xs cursor-pointer ${
+                    state.exp2PrismType === p.id ? 'ring-4 ring-slate-950' : 'opacity-90'
+                  }"
+                >
+                  ${p.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">Tombol Warna Cahaya:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${rays
+                .map(
+                  (r) => `
+                <button
+                  type="button"
+                  onclick="updateExp2(${state.exp2Angle}, '${state.exp2PrismType}', '${r.id}')"
+                  class="p-2 btn-shape-lens border-2 border-slate-900 font-display font-bold text-xs cursor-pointer transition ${r.dot} ${
+                    state.exp2RayColor === r.id ? 'ring-4 ring-prismgold-400 scale-105' : ''
+                  }"
+                >
+                  ${r.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+
+        ${svgVirtualPrismSim(state.exp2Angle, state.exp2PrismType, state.exp2RayColor)}
+
+        <p class="text-xs sm:text-sm font-bold text-slate-800 bg-purple-50 p-3.5 rounded-2xl border border-spectrum-300">
+          ${state.exp2Status}
+        </p>
+      </section>
+      `;
+    }
+
+    function updateExp2(angle, prismType, rayColor) {
+      state.exp2Angle = angle;
+      state.exp2PrismType = prismType;
+      state.exp2RayColor = rayColor;
+      if (rayColor === 'putih' && prismType === 'segitiga') {
+        state.exp2Status = `Sinar putih pada sudut ${angle}° melewati prisma segitiga sehingga dibiaskan dan diuraikan menjadi warna-warna pelangi!`;
+      } else {
+        state.exp2Status = `Sinar ${rayColor} pada sudut ${angle}° melewati ${prismType.replace('_', ' ')} dan mengalami pembiasan/pengaturan arah berkas cahaya.`;
+      }
+      playSound('prism');
+      render();
+    }
+
+    function renderExp3LocalInstruments() {
+      const items = [
+        {
+          id: 'angklung_lokal',
+          name: 'Angklung (Bunyi Lokal)',
+          tag: 'INSTRUMEN BUNYI LOKAL',
+          verdict: 'tepat',
+          btnBg: 'bg-waveblue-600 text-white',
+          glow: 'rgba(56, 189, 248, 0.9)',
+          resultTitle: 'RESPONS TEPAT • GELOMBANG BUNYI TERUKUR!',
+          resultDesc: 'Angklung menghasilkan gelombang bunyi melalui getaran bilah dan tabung bambu saat digoyangkan; semakin pendek tabung, frekuensinya semakin tinggi.',
+        },
+        {
+          id: 'lup_lokal',
+          name: 'Kaca Pembesar / Lup (Optik)',
+          tag: 'INSTRUMEN OPTIK',
+          verdict: 'tepat',
+          btnBg: 'bg-emeraldoptik-600 text-white',
+          glow: 'rgba(16, 185, 129, 0.9)',
+          resultTitle: 'RESPONS TEPAT • PEMBIASAN CAHAYA OPTIK!',
+          resultDesc: 'Kaca pembesar menggunakan lensa cembung untuk membiaskan cahaya sehingga objek kecil atau instrumen lokal terlihat lebih besar dan jelas.',
+        },
+        {
+          id: 'prisma_kaca',
+          name: 'Prisma Kaca / Kaca Bening',
+          tag: 'OPTIk / PENGURAIAN CAHAYA',
+          verdict: 'tepat',
+          btnBg: 'bg-spectrum-600 text-white',
+          glow: 'rgba(232, 121, 249, 0.9)',
+          resultTitle: 'RESPONS TEPAT • SPEKTRUM CAHAYA TERURAI!',
+          resultDesc: 'Prisma dan media kaca bening membelokkan arah rambat cahaya (pembiasan) serta menguraikan cahaya putih menjadi warna pelangi.',
+        },
+        {
+          id: 'batu_pejal',
+          name: 'Batu Kerikil Gelap (Bukan Lensa)',
+          tag: 'UJI PERBANDINGAN',
+          verdict: 'kurang',
+          btnBg: 'bg-amberpulse-500 text-white',
+          glow: 'rgba(249, 115, 22, 0.9)',
+          resultTitle: 'KURANG TEPAT SEBAGAI INSTRUMEN OPTIK BENING',
+          resultDesc: 'Batu kerikil gelap tidak menembuskan cahaya maupun membentuk spektrum seperti prisma/lensa optik, melainkan menghalangi cahaya atau memantulkannya secara kasar.',
+        },
+      ];
+
+      const active = items.find((x) => x.id === state.exp3Selected);
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-emeraldoptik-500 shadow-md space-y-5">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emeraldoptik-600 font-extrabold text-xs px-3 py-1 rounded-full">
+            EKSPERIMEN 3
+          </span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+            Analisis Instrumen Optik &amp; Bunyi Lokal
+          </h3>
+          <p class="text-sm font-bold text-slate-600 mt-1">
+            Tekan salah satu tombol instrumen di bawah untuk melihat cahaya indikator, efek suara, dan analisis hasilnya!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${items
+            .map(
+              (it) => `
+            <button
+              type="button"
+              onclick="testExp3Instrument('${it.id}')"
+              style="--glow: ${it.glow};"
+              class="btn-neon ${it.btnBg} p-4 rounded-2xl font-display font-bold text-left flex flex-col justify-between gap-2 cursor-pointer ${
+                state.exp3Selected === it.id ? 'ring-4 ring-prismgold-400' : ''
+              }"
+            >
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-black/20 self-start">${it.tag}</span>
+              <span class="text-base">${it.name}</span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+
+        ${
+          active
+            ? `<div class="rounded-2xl p-4 sm:p-5 border-2 flex items-start gap-3.5 ${
+                active.verdict === 'tepat'
+                  ? 'bg-emerald-50 border-emeraldoptik-500 text-slate-900'
+                  : 'bg-rose-50 border-rose-500 text-slate-900'
+              }">
+                <span class="beacon-dot mt-1" style="background:${active.verdict === 'tepat' ? '#10B981' : '#EF4444'}; box-shadow:0 0 10px ${active.verdict === 'tepat' ? '#34D399' : '#F87171'};"></span>
+                <div class="space-y-1">
+                  <h4 class="font-display font-bold text-base sm:text-lg ${active.verdict === 'tepat' ? 'text-emeraldoptik-600' : 'text-rose-700'}">
+                    ${active.resultTitle}
+                  </h4>
+                  <p class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed">
+                    ${active.resultDesc}
+                  </p>
+                </div>
+              </div>`
+            : ''
+        }
+      </section>
+      `;
+    }
+
+    function testExp3Instrument(id) {
+      state.exp3Selected = id;
+      const isGood = id !== 'batu_pejal';
+      playSound(isGood ? 'correct' : 'wrong');
+      render();
+    }
+
+    function renderExp4ComboBuilder() {
+      const cb = state.exp3Combo;
+      const count = (cb.peredam ? 1 : 0) + (cb.penyearah ? 1 : 0) + (cb.prismaFilter ? 1 : 0);
+      const efficiency = count === 0 ? 20 : count === 1 ? 55 : count === 2 ? 80 : 100;
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-amberpulse-400 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-orange-100 text-amberpulse-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              EKSPERIMEN TAMBAHAN • RAKIT STASIUN PENGAMATAN
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Rakit Perangkat Bunyi &amp; Optik Presisi
+            </h3>
+          </div>
+          <span class="px-4 py-1.5 rounded-full font-display font-bold text-sm ${
+            efficiency === 100
+              ? 'bg-emeraldoptik-600 text-white'
+              : efficiency >= 55
+              ? 'bg-prismgold-400 text-slate-950'
+              : 'bg-rose-600 text-white'
+          }">
+            Ketajaman Pengamatan: ${efficiency}%
+          </span>
+        </div>
+
+        <p class="text-sm font-bold text-slate-600">
+          Aktifkan ketiga komponen penguat gelombang bunyi dan pemfokus cahaya optik di bawah ini, lalu tekan tombol uji!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            type="button"
+            onclick="toggleExp4Combo('peredam')"
+            style="--glow: rgba(56, 189, 248, 0.9);"
+            class="btn-neon btn-shape-wave p-4 font-display font-bold text-sm sm:text-base text-left cursor-pointer ${
+              cb.peredam ? 'bg-waveblue-600 text-white' : 'bg-sky-50 text-slate-900'
+            }"
+          >
+            <div>1. Tabung Resonansi Bambu</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">${cb.peredam ? 'TERPASANG (AKTIF)' : 'Klik untuk Pasang'}</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleExp4Combo('penyearah')"
+            style="--glow: rgba(16, 185, 129, 0.9);"
+            class="btn-neon btn-shape-lens p-4 font-display font-bold text-sm sm:text-base text-left cursor-pointer ${
+              cb.penyearah ? 'bg-emeraldoptik-600 text-white' : 'bg-emerald-50 text-slate-900'
+            }"
+          >
+            <div>2. Lensa Cembung Pemfokus</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">${cb.penyearah ? 'TERPASANG (AKTIF)' : 'Klik untuk Pasang'}</div>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleExp4Combo('prismaFilter')"
+            style="--glow: rgba(232, 121, 249, 0.9);"
+            class="btn-neon btn-shape-prism p-4 font-display font-bold text-sm sm:text-base text-left cursor-pointer ${
+              cb.prismaFilter ? 'bg-spectrum-600 text-white' : 'bg-purple-50 text-slate-900'
+            }"
+          >
+            <div>3. Prisma Pengurai Spektrum</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">${cb.prismaFilter ? 'TERPASANG (AKTIF)' : 'Klik untuk Pasang'}</div>
+          </button>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            onclick="testExp4Combo()"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-neon btn-shape-chamfer bg-prismgold-400 text-slate-950 font-display font-bold text-sm sm:text-base px-6 py-3 inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span class="beacon-dot"></span>
+            <span>UJI STASIUN BUNYI &amp; OPTIK</span>
+          </button>
+        </div>
+
+        ${
+          state.exp3ComboTested
+            ? `<div class="rounded-2xl p-4 border-2 ${
+                efficiency === 100
+                  ? 'bg-emerald-50 border-emeraldoptik-500 text-slate-900'
+                  : 'bg-amber-50 border-prismgold-400 text-slate-900'
+              }">
+                <p class="font-display font-bold text-base sm:text-lg mb-1">
+                  ${
+                    efficiency === 100
+                      ? 'SEMPURNA! STASIUN PENGAMATAN 100% OPTIMAL!'
+                      : 'MASIH BISA DITINGKATKAN LAGI!'
+                  }
+                </p>
+                <p class="text-xs sm:text-sm font-bold">
+                  ${
+                    efficiency === 100
+                      ? 'Tabung bambu memperkuat gelombang bunyi, lensa cembung memfokuskan bayangan, dan prisma menguraikan spektrum warna dengan jelas!'
+                      : 'Aktifkan ketiga perangkat sekaligus agar ketajaman pengamatan mencapai 100%!'
+                  }
+                </p>
+              </div>`
+            : ''
+        }
+      </section>
+      `;
+    }
+
+    function toggleExp4Combo(key) {
+      state.exp3Combo[key] = !state.exp3Combo[key];
+      state.exp3ComboTested = false;
+      playSound('click');
+      render();
+    }
+
+    function testExp4Combo() {
+      state.exp3ComboTested = true;
+      const cb = state.exp3Combo;
+      const allOn = cb.peredam && cb.penyearah && cb.prismaFilter;
+      playSound(allOn ? 'victory' : 'prism');
+      render();
+    }
+
+    // =======================================================================
+    // 12. HALAMAN 8: ZONA PERMAINAN (3 GAME MERIAH & PENUH TOMBOL)
+    // =======================================================================
+    function renderGames() {
+      return `
+      <div class="space-y-8">
+        <div class="bg-gradient-to-r from-amberpulse-500 via-spectrum-600 to-waveblue-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg border-3 border-slate-900">
+          <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+            ZONA PERMAINAN • 3 GAME INTERAKTIF
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl">
+            Zona Permainan Bunyi &amp; Prisma
+          </h2>
+          <p class="font-bold text-white/95 mt-1 text-sm sm:text-base">
+            Tekan tombol-tombol penuh warna untuk menala gelombang bunyi, mengarahkan sinar prisma, dan mencocokkan instrumen lokal!
+          </p>
+        </div>
+
+        ${renderGame1TuneWave()}
+        ${renderGame2AimPrism()}
+        ${renderGame3MatchLocal()}
+
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon bg-waveblue-600 text-white font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('quiz')"
+            style="--glow: rgba(250, 204, 21, 0.95);"
+            class="btn-neon bg-prismgold-400 text-slate-950 font-display font-bold px-6 py-3 rounded-2xl cursor-pointer"
+          >
+            Lanjut ke Ujian Lencana ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // --- GAME 1: Tala Nada & Gelombang! ---
+    function renderGame1TuneWave() {
+      const g1 = state.g1;
+      const done = g1.round >= G1_TARGETS.length;
+      const target = G1_TARGETS[Math.min(g1.round, G1_TARGETS.length - 1)];
+
+      const freqBtns = [
+        { hz: 262, label: '262 Hz (Rendah)', bg: 'bg-waveblue-600 text-white' },
+        { hz: 392, label: '392 Hz (Sedang)', bg: 'bg-emeraldoptik-600 text-white' },
+        { hz: 523, label: '523 Hz (Tinggi)', bg: 'bg-spectrum-600 text-white' },
+      ];
+      const ampBtns = [
+        { amp: 35, label: '35% (Lembut)', bg: 'bg-sky-300 text-slate-950' },
+        { amp: 60, label: '60% (Sedang)', bg: 'bg-prismgold-300 text-slate-950' },
+        { amp: 85, label: '85% (Kuat)', bg: 'bg-amberpulse-500 text-white' },
+      ];
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-waveblue-500 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-sky-100 text-waveblue-700 font-extrabold text-xs px-3 py-1 rounded-full">
+              GAME 1
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Tala Nada &amp; Gelombang!
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-waveblue-600 text-white font-display font-bold px-4 py-1.5 rounded-full border-2 border-slate-900">
+              Skor: ${g1.score} / 30
+            </span>
+            <button
+              type="button"
+              onclick="resetGame1()"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-2 rounded-xl border-2 border-slate-400 cursor-pointer"
+            >
+              Ulangi
+            </button>
+          </div>
+        </div>
+
+        ${
+          done
+            ? `<div class="bg-sky-50 border-2 border-waveblue-400 rounded-3xl p-6 text-center space-y-3">
+                <h4 class="font-display font-bold text-2xl text-waveblue-700">Hebat! Skor Tala Nada: ${g1.score} / 30</h4>
+                <p class="text-sm font-bold text-slate-700">Semangat terus! Peserta didik sudah bisa menyesuaikan frekuensi dan amplitudo gelombang bunyi.</p>
+                <button
+                  type="button"
+                  onclick="resetGame1()"
+                  style="--glow: rgba(56, 189, 248, 0.95);"
+                  class="btn-neon bg-waveblue-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl cursor-pointer"
+                >
+                  Mainkan Lagi
+                </button>
+              </div>`
+            : `<div class="space-y-4">
+                <div class="bg-prismgold-300/45 border-2 border-prismgold-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold uppercase text-amberpulse-600">Target Ronde ${g1.round + 1} dari ${G1_TARGETS.length}</span>
+                    <p class="font-display font-bold text-lg sm:text-xl text-slate-900">${target.label}</p>
+                  </div>
+                  <span class="text-xs font-extrabold bg-white px-3 py-1 rounded-full border border-slate-300 text-slate-700">
+                    ${target.hint}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <p class="text-xs font-extrabold text-slate-700">Pilih Tombol Frekuensi:</p>
+                    <div class="grid grid-cols-3 gap-2">
+                      ${freqBtns
+                        .map(
+                          (fb) => `
+                        <button
+                          type="button"
+                          onclick="setG1Freq(${fb.hz})"
+                          style="--glow: rgba(56, 189, 248, 0.9);"
+                          class="btn-neon ${fb.bg} py-2.5 px-2 rounded-xl font-display font-bold text-xs cursor-pointer ${
+                            g1.chosenFreq === fb.hz ? 'ring-4 ring-slate-950' : ''
+                          }"
+                        >
+                          ${fb.label}
+                        </button>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <p class="text-xs font-extrabold text-slate-700">Pilih Tombol Kekuatan Bunyi:</p>
+                    <div class="grid grid-cols-3 gap-2">
+                      ${ampBtns
+                        .map(
+                          (ab) => `
+                        <button
+                          type="button"
+                          onclick="setG1Amp(${ab.amp})"
+                          style="--glow: rgba(250, 204, 21, 0.9);"
+                          class="btn-neon ${ab.bg} py-2.5 px-2 rounded-xl font-display font-bold text-xs cursor-pointer ${
+                            g1.chosenAmp === ab.amp ? 'ring-4 ring-slate-950' : ''
+                          }"
+                        >
+                          ${ab.label}
+                        </button>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                </div>
+
+                ${svgSoundMeterWave(g1.chosenFreq, g1.chosenAmp, 'SOUND METER • TALA GELOMBANG')}
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onclick="checkGame1Tune()"
+                    style="--glow: rgba(16, 185, 129, 0.95);"
+                    class="btn-neon bg-emeraldoptik-600 text-white font-display font-bold px-6 py-3 rounded-2xl cursor-pointer"
+                  >
+                    KUNCI &amp; CEK GELOMBANG
+                  </button>
+
+                  ${
+                    g1.solved
+                      ? `<button
+                          type="button"
+                          onclick="nextGame1()"
+                          style="--glow: rgba(250, 204, 21, 0.95);"
+                          class="btn-neon bg-prismgold-400 text-slate-950 font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+                        >
+                          Ronde Berikutnya ➔
+                        </button>`
+                      : ''
+                  }
+                </div>
+
+                ${
+                  g1.feedback
+                    ? `<p class="text-xs sm:text-sm font-bold p-3.5 rounded-2xl border-2 ${
+                        g1.solved ? 'bg-emerald-50 border-emeraldoptik-500 text-emeraldoptik-600' : 'bg-rose-50 border-rose-400 text-rose-800'
+                      }">${g1.feedback}</p>`
+                    : ''
+                }
+              </div>`
+        }
+      </section>
+      `;
+    }
+
+    function setG1Freq(hz) {
+      state.g1.chosenFreq = hz;
+      playSound('tone', hz, state.g1.chosenAmp);
+      render();
+    }
+
+    function setG1Amp(amp) {
+      state.g1.chosenAmp = amp;
+      playSound('tone', state.g1.chosenFreq, amp);
+      render();
+    }
+
+    function checkGame1Tune() {
+      const g1 = state.g1;
+      const target = G1_TARGETS[g1.round];
+      if (g1.chosenFreq === target.freq && g1.chosenAmp === target.amp) {
+        if (!g1.solved) {
+          g1.score += 10;
+          g1.solved = true;
+        }
+        g1.feedback = `Mantap sekali! Gelombang sesuai target "${target.label}" (+10 Poin).`;
+        playSound('correct');
+      } else {
+        g1.feedback = `Belum pas! Sekarang ${g1.chosenFreq} Hz & ${g1.chosenAmp}%. Coba sesuaikan dengan petunjuk target!`;
+        playSound('wrong');
+      }
+      render();
+    }
+
+    function nextGame1() {
+      state.g1.round += 1;
+      state.g1.solved = false;
+      state.g1.feedback = '';
+      playSound(state.g1.round >= G1_TARGETS.length ? 'victory' : 'click');
+      render();
+    }
+
+    function resetGame1() {
+      state.g1 = {
+        round: 0,
+        score: 0,
+        targetFreq: 523,
+        targetAmp: 85,
+        chosenFreq: 262,
+        chosenAmp: 35,
+        feedback: '',
+        solved: false,
+      };
+      playSound('click');
+      render();
+    }
+
+    // --- GAME 2: Arahkan Sinar Prisma! (3 Ronde) ---
+    const G2_MISSIONS = [
+      {
+        q: 'Ronde 1: Kita ingin menguraikan cahaya putih menjadi warna pelangi. Tombol mana yang paling tepat?',
+        opts: [
+          { label: 'Prisma Segitiga + Sinar Putih', ok: true, bg: 'bg-spectrum-600 text-white' },
+          { label: 'Papan Kayu Tebal + Sinar Putih', ok: false, bg: 'bg-slate-700 text-white' },
+          { label: 'Kain Gelap + Sinar Biru', ok: false, bg: 'bg-amberpulse-500 text-white' },
+        ],
+      },
+      {
+        q: 'Ronde 2: Kita ingin memperbesar tampilan benda kecil seperti serat daun. Instrumen mana yang dipakai?',
+        opts: [
+          { label: 'Kentongan Kayu', ok: false, bg: 'bg-waveblue-600 text-white' },
+          { label: 'Kaca Pembesar / Lensa Cembung', ok: true, bg: 'bg-emeraldoptik-600 text-white' },
+          { label: 'Angklung Bambu', ok: false, bg: 'bg-prismgold-400 text-slate-950' },
+        ],
+      },
+      {
+        q: 'Ronde 3: Cahaya melewati benda bening seperti kaca jendela. Sifat cahaya apa yang tampak jelas?',
+        opts: [
+          { label: 'Menembus Benda Bening & Merambat Lurus', ok: true, bg: 'bg-waveblue-600 text-white' },
+          { label: 'Berubah Menjadi Bunyi Kentongan', ok: false, bg: 'bg-spectrum-600 text-white' },
+          { label: 'Hilang Tanpa Jejak di Udara', ok: false, bg: 'bg-amberpulse-500 text-white' },
+        ],
+      },
+    ];
+
+    function renderGame2AimPrism() {
+      const g2 = state.g2;
+      const done = g2.round >= G2_MISSIONS.length;
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-spectrum-500 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-purple-100 text-spectrum-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              GAME 2
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Arahkan Sinar Prisma!
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-spectrum-600 text-white font-display font-bold px-4 py-1.5 rounded-full border-2 border-slate-900">
+              Skor: ${g2.score} / 30
+            </span>
+            <button
+              type="button"
+              onclick="resetGame2()"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-2 rounded-xl border-2 border-slate-400 cursor-pointer"
+            >
+              Ulangi
+            </button>
+          </div>
+        </div>
+
+        ${
+          done
+            ? `<div class="bg-purple-50 border-2 border-spectrum-400 rounded-3xl p-6 text-center space-y-3">
+                <h4 class="font-display font-bold text-2xl text-spectrum-600">Luar Biasa! Skor Prisma: ${g2.score} / 30</h4>
+                <p class="text-sm font-bold text-slate-700">Keren sekali! Peserta didik sudah memahami pembiasan, penguraian warna, dan alat optik.</p>
+                <button
+                  type="button"
+                  onclick="resetGame2()"
+                  style="--glow: rgba(232, 121, 249, 0.95);"
+                  class="btn-neon bg-spectrum-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl cursor-pointer"
+                >
+                  Mainkan Lagi
+                </button>
+              </div>`
+            : `<div class="space-y-4">
+                <p class="font-display font-bold text-base sm:text-lg text-slate-900 bg-purple-50 p-4 rounded-2xl border border-spectrum-200">
+                  ${G2_MISSIONS[g2.round].q}
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${G2_MISSIONS[g2.round].opts
+                    .map(
+                      (o, idx) => `
+                    <button
+                      type="button"
+                      onclick="pickGame2(${idx})"
+                      style="--glow: rgba(250, 204, 21, 0.85);"
+                      class="btn-neon ${o.bg} p-4 rounded-2xl font-display font-bold text-sm sm:text-base text-center cursor-pointer"
+                    >
+                      ${o.label}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                ${
+                  g2.answered
+                    ? `<div class="rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3 ${
+                        g2.lastOk ? 'bg-emerald-50 border-emeraldoptik-500 text-slate-900' : 'bg-rose-50 border-rose-400 text-slate-900'
+                      }">
+                        <p class="font-bold text-sm">${g2.feedback}</p>
+                        <button
+                          type="button"
+                          onclick="nextGame2()"
+                          class="bg-slate-950 text-prismgold-300 font-display font-bold text-sm px-4 py-2 rounded-xl cursor-pointer"
+                        >
+                          Ronde Berikutnya ➔
+                        </button>
+                      </div>`
+                    : ''
+                }
+              </div>`
+        }
+      </section>
+      `;
+    }
+
+    function pickGame2(idx) {
+      const g2 = state.g2;
+      if (g2.answered) return;
+      g2.answered = true;
+      const opt = G2_MISSIONS[g2.round].opts[idx];
+      if (opt.ok) {
+        g2.score += 10;
+        g2.lastOk = true;
+        g2.feedback = 'Tepat! Sinar terarah sesuai sifat cahaya dan instrumen optik (+10 Poin).';
+        playSound('prism');
+      } else {
+        g2.lastOk = false;
+        g2.feedback = 'Kurang tepat! Coba perhatikan kembali sifat cahaya dan fungsi instrumen optik pada materi.';
+        playSound('wrong');
+      }
+      render();
+    }
+
+    function nextGame2() {
+      state.g2.round += 1;
+      state.g2.answered = false;
+      state.g2.feedback = '';
+      playSound(state.g2.round >= G2_MISSIONS.length ? 'victory' : 'click');
+      render();
+    }
+
+    function resetGame2() {
+      state.g2 = { round: 0, score: 0, answered: false, lastOk: false, feedback: '' };
+      playSound('click');
+      render();
+    }
+
+    // --- GAME 3: Cocokkan Instrumen Lokal! (4 Ronde) ---
+    const G3_CHALLENGES = [
+      {
+        clue: 'Instrumen bunyi lokal dari bambu yang digoyangkan untuk menghasilkan nada tertentu:',
+        choices: ['Angklung', 'Lup / Kaca Pembesar', 'Prisma Kaca'],
+        ans: 0,
+      },
+      {
+        clue: 'Alat optik berbentuk lensa cembung untuk mengamati detail kecil agar tampak lebih besar:',
+        choices: ['Kentongan', 'Kaca Pembesar (Lup)', 'Suling Bambu'],
+        ans: 1,
+      },
+      {
+        clue: 'Benda optik bersisi miring yang menguraikan cahaya putih menjadi warna-warni spektrum:',
+        choices: ['Prisma', 'Palu Kayu', 'Bantal Kain'],
+        ans: 0,
+      },
+      {
+        clue: 'Instrumen bunyi lokal yang dipukul untuk menghasilkan bunyi keras dengan amplitudo besar:',
+        choices: ['Cermin Datar', 'Kentongan', 'Kaca Bening'],
+        ans: 1,
+      },
+    ];
+
+    function renderGame3MatchLocal() {
+      const g3 = state.g3;
+      const done = g3.round >= G3_CHALLENGES.length;
+      const btnStyles = [
+        'bg-waveblue-600 text-white',
+        'bg-prismgold-400 text-slate-950',
+        'bg-emeraldoptik-600 text-white',
+      ];
+
+      return `
+      <section class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-emeraldoptik-500 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-emerald-100 text-emeraldoptik-600 font-extrabold text-xs px-3 py-1 rounded-full">
+              GAME 3
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              Cocokkan Instrumen Lokal!
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-emeraldoptik-600 text-white font-display font-bold px-4 py-1.5 rounded-full border-2 border-slate-900">
+              Skor: ${g3.score} / 40
+            </span>
+            <button
+              type="button"
+              onclick="resetGame3()"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-2 rounded-xl border-2 border-slate-400 cursor-pointer"
+            >
+              Ulangi
+            </button>
+          </div>
+        </div>
+
+        ${
+          done
+            ? `<div class="bg-emerald-50 border-2 border-emeraldoptik-500 rounded-3xl p-6 text-center space-y-3">
+                <h4 class="font-display font-bold text-2xl text-emeraldoptik-600">Keren! Skor Instrumen Lokal: ${g3.score} / 40</h4>
+                <p class="text-sm font-bold text-slate-700">Terus semangat! Peserta didik sudah mengenali instrumen bunyi lokal dan optik dengan tepat.</p>
+                <button
+                  type="button"
+                  onclick="resetGame3()"
+                  style="--glow: rgba(16, 185, 129, 0.95);"
+                  class="btn-neon bg-emeraldoptik-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl cursor-pointer"
+                >
+                  Mainkan Lagi
+                </button>
+              </div>`
+            : `<div class="space-y-4">
+                <div class="bg-amber-50 border-2 border-prismgold-400 rounded-2xl p-4">
+                  <span class="text-xs font-extrabold uppercase text-amberpulse-600">Tantangan ${g3.round + 1} dari ${G3_CHALLENGES.length}</span>
+                  <p class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">${G3_CHALLENGES[g3.round].clue}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  ${G3_CHALLENGES[g3.round].choices
+                    .map(
+                      (ch, idx) => `
+                    <button
+                      type="button"
+                      onclick="pickGame3(${idx})"
+                      style="--glow: rgba(56, 189, 248, 0.9);"
+                      class="btn-neon ${btnStyles[idx % btnStyles.length]} p-4 rounded-2xl font-display font-bold text-base cursor-pointer"
+                    >
+                      ${ch}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                ${
+                  g3.answered
+                    ? `<div class="rounded-2xl p-4 border-2 flex flex-wrap items-center justify-between gap-3 ${
+                        g3.lastOk ? 'bg-emerald-50 border-emeraldoptik-500 text-slate-900' : 'bg-rose-50 border-rose-400 text-slate-900'
+                      }">
+                        <p class="font-bold text-sm">${g3.feedback}</p>
+                        <button
+                          type="button"
+                          onclick="nextGame3()"
+                          class="bg-slate-950 text-prismgold-300 font-display font-bold text-sm px-4 py-2 rounded-xl cursor-pointer"
+                        >
+                          Lanjut ➔
+                        </button>
+                      </div>`
+                    : ''
+                }
+              </div>`
+        }
+      </section>
+      `;
+    }
+
+    function pickGame3(idx) {
+      const g3 = state.g3;
+      if (g3.answered) return;
+      g3.answered = true;
+      const item = G3_CHALLENGES[g3.round];
+      if (idx === item.ans) {
+        g3.score += 10;
+        g3.lastOk = true;
+        g3.feedback = `Benar sekali! ${item.choices[idx]} sangat sesuai dengan petunjuk (+10 Poin).`;
+        playSound('correct');
+      } else {
+        g3.lastOk = false;
+        g3.feedback = `Belum tepat! Jawaban yang sesuai adalah "${item.choices[item.ans]}".`;
+        playSound('wrong');
+      }
+      render();
+    }
+
+    function nextGame3() {
+      state.g3.round += 1;
+      state.g3.answered = false;
+      state.g3.feedback = '';
+      playSound(state.g3.round >= G3_CHALLENGES.length ? 'victory' : 'click');
+      render();
+    }
+
+    function resetGame3() {
+      state.g3 = { round: 0, score: 0, answered: false, lastOk: false, feedback: '' };
+      playSound('click');
+      render();
+    }
+
+    // =======================================================================
+    // 13. HALAMAN 9: UJIAN LENCANA (10 SOAL PILIHAN GANDA)
+    // =======================================================================
+    const EXAM_QUESTIONS = [
+      {
+        q: 'Bunyi terjadi karena adanya ....',
+        options: {
+          A: 'Getaran pada suatu benda yang merambat melalui medium',
+          B: 'Warna pelangi yang menghilang di udara',
+          C: 'Cahaya yang tidak dapat menembus kaca',
+          D: 'Benda diam yang tidak bergerak sama sekali',
+        },
+        correct: 'A',
+        explain: 'Bunyi dihasilkan oleh getaran benda dan merambat dalam bentuk gelombang bunyi.',
+      },
+      {
+        q: 'Semakin cepat getaran per detik (frekuensi semakin tinggi), maka tinggi-rendah nada bunyi akan ....',
+        options: {
+          A: 'Semakin rendah',
+          B: 'Semakin tinggi',
+          C: 'Selalu hilang',
+          D: 'Berubah menjadi gelap',
+        },
+        correct: 'B',
+        explain: 'Frekuensi yang lebih tinggi menghasilkan nada yang lebih tinggi.',
+      },
+      {
+        q: 'Pada meteran gelombang bunyi (sound meter), pukulan yang kuat membuat amplitudo membesar sehingga bunyi terdengar ....',
+        options: {
+          A: 'Lebih pelan',
+          B: 'Lebih kuat / keras',
+          C: 'Berwarna merah',
+          D: 'Tidak merambat',
+        },
+        correct: 'B',
+        explain: 'Amplitudo yang lebih besar berkaitan dengan bunyi yang lebih kuat atau keras.',
+      },
+      {
+        q: 'Medium perambatan bunyi meliputi ....',
+        options: {
+          A: 'Udara, zat cair, dan benda padat',
+          B: 'Hanya ruang hampa tanpa udara',
+          C: 'Hanya prisma kaca',
+          D: 'Hanya cahaya matahari',
+        },
+        correct: 'A',
+        explain: 'Bunyi dapat merambat melalui zat padat, cair, dan gas (udara).',
+      },
+      {
+        q: 'Instrumen bunyi lokal seperti angklung dan kentongan bekerja dengan memanfaatkan ....',
+        options: {
+          A: 'Getaran serta rongga/bentuk benda penghasil bunyi',
+          B: 'Pembiasan warna pelangi',
+          C: 'Bayangan cermin datar',
+          D: 'Lensa pembesar',
+        },
+        correct: 'A',
+        explain: 'Angklung dan kentongan bergetar dan membentuk gelombang bunyi khas sesuai struktur bahannya.',
+      },
+      {
+        q: 'Sifat cahaya yang tampak saat berkas cahaya melewati kaca jendela yang bening adalah ....',
+        options: {
+          A: 'Menembus benda bening dan merambat lurus',
+          B: 'Berubah menjadi bunyi dengung',
+          C: 'Berhenti total di permukaan kaca',
+          D: 'Menghasilkan getaran suara',
+        },
+        correct: 'A',
+        explain: 'Cahaya merambat lurus dan dapat menembus benda bening.',
+      },
+      {
+        q: 'Peristiwa terbeloknya arah cahaya ketika melewati dua medium yang berbeda kerapatannya disebut ....',
+        options: {
+          A: 'Pemantulan',
+          B: 'Pembiasan',
+          C: 'Getaran',
+          D: 'Redaman',
+        },
+        correct: 'B',
+        explain: 'Pembiasan adalah pembelokan arah rambat cahaya saat melewati medium berbeda.',
+      },
+      {
+        q: 'Pada simulator prisma (virtual prism), cahaya putih yang melewati prisma segitiga dapat diuraikan menjadi ....',
+        options: {
+          A: 'Spektrum warna pelangi',
+          B: 'Gelombang suara tinggi',
+          C: 'Bongkahan kayu',
+          D: 'Udara panas',
+        },
+        correct: 'A',
+        explain: 'Prisma dapat membiaskan dan menguraikan cahaya putih menjadi warna-warna spektrum.',
+      },
+      {
+        q: 'Instrumen optik yang membantu memperbesar bayangan benda kecil saat diamati adalah ....',
+        options: {
+          A: 'Kaca pembesar (lup)',
+          B: 'Kentongan',
+          C: 'Angklung',
+          D: 'Drum',
+        },
+        correct: 'A',
+        explain: 'Kaca pembesar (lup) menggunakan lensa cembung untuk memperbesar bayangan benda.',
+      },
+      {
+        q: 'Cermin dan periskop memanfaatkan sifat cahaya yang dapat ....',
+        options: {
+          A: 'Dipantulkan',
+          B: 'Ditiup menjadi nada',
+          C: 'Disimpan dalam kaleng',
+          D: 'Dihapus oleh angin',
+        },
+        correct: 'A',
+        explain: 'Cermin dan periskop bekerja memanfaatkan pemantulan cahaya.',
+      },
+    ];
+
+    function renderQuiz() {
+      const answeredCount = Object.keys(state.quiz.answers).length;
+      let score = 0;
+      EXAM_QUESTIONS.forEach((qItem, idx) => {
+        if (state.quiz.answers[idx] === qItem.correct) score += 10;
+      });
+
+      let scoreCard = '';
+      if (state.quiz.submitted) {
+        let level = 'Perlu Latihan Lagi';
+        let levelStyle = 'bg-amberpulse-500 text-white';
+        if (score >= 90) {
+          level = 'Sangat Hebat (Lencana Emas)';
+          levelStyle = 'bg-prismgold-300 text-slate-950';
+        } else if (score >= 70) {
+          level = 'Hebat (Lencana Perak)';
+          levelStyle = 'bg-emeraldoptik-500 text-white';
+        }
+
+        scoreCard = `
+        <div class="bg-gradient-to-r from-waveblue-700 via-spectrum-600 to-emeraldoptik-600 text-white rounded-3xl p-6 border-3 border-slate-900 shadow-lg space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-prismgold-300">REKAP UJIAN LENCANA</p>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl">Nilai Kamu: ${score} / 100</h3>
+            </div>
+            <span class="font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-2 border-slate-900 ${levelStyle}">
+              Kategori: ${level}
+            </span>
+          </div>
+          <p class="font-bold text-sm text-white/95">
+            Jawaban benar: ${score / 10} dari ${EXAM_QUESTIONS.length} soal.
+          </p>
+        </div>`;
+      }
+
+      return `
+      <div class="space-y-6">
+        <div class="bg-white rounded-3xl p-6 border-3 border-prismgold-400 shadow-md flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-prismgold-300 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full">
+              KUIS EVALUASI • 10 SOAL
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">
+              Ujian Lencana Bunyi &amp; Optik
+            </h2>
+            <p class="text-sm font-bold text-slate-600 mt-1">
+              Pilih jawaban A, B, C, atau D pada setiap soal!
+            </p>
+          </div>
+          <div class="bg-sky-50 border-2 border-waveblue-300 rounded-2xl px-4 py-2 text-center">
+            <p class="text-xs font-extrabold text-slate-600">Terjawab</p>
+            <p class="font-display font-bold text-xl text-waveblue-700">${answeredCount} / ${EXAM_QUESTIONS.length}</p>
+          </div>
+        </div>
+
+        ${scoreCard}
+
+        <div class="space-y-4">
+          ${EXAM_QUESTIONS.map((item, idx) => {
+            const chosen = state.quiz.answers[idx];
+            const isRight = chosen === item.correct;
+            return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-3 border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-waveblue-600 text-white font-display font-bold flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
+                  ${item.q}
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-12">
+                ${['A', 'B', 'C', 'D']
+                  .map((letter) => {
+                    const activeChoice = chosen === letter;
+                    let cls = 'bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-300';
+                    if (activeChoice) {
+                      cls = 'bg-waveblue-600 text-white border-slate-900 shadow-[0_0_12px_rgba(56,189,248,0.85)]';
+                    }
+                    if (state.quiz.submitted) {
+                      if (letter === item.correct) {
+                        cls = 'bg-emeraldoptik-600 text-white border-slate-900 ring-2 ring-emeraldoptik-400';
+                      } else if (activeChoice && letter !== item.correct) {
+                        cls = 'bg-rose-600 text-white border-slate-900';
+                      }
+                    }
+
+                    return `
+                    <button
+                      type="button"
+                      onclick="chooseExamAnswer(${idx}, '${letter}')"
+                      class="p-3 rounded-2xl border-2 font-bold text-sm text-left flex items-center gap-2.5 cursor-pointer transition ${cls}"
+                    >
+                      <span class="w-7 h-7 rounded-lg bg-white/20 border border-current flex items-center justify-center font-display font-bold shrink-0">
+                        ${letter}
+                      </span>
+                      <span>${item.options[letter]}</span>
+                    </button>
+                  `;
+                  })
+                  .join('')}
+              </div>
+
+              ${
+                chosen
+                  ? `<div class="pl-0 sm:pl-12 pt-1">
+                      <p class="text-xs sm:text-sm font-bold p-3 rounded-2xl border ${
+                        isRight
+                          ? 'bg-emerald-50 border-emeraldoptik-500 text-emeraldoptik-600'
+                          : 'bg-amber-50 border-prismgold-400 text-slate-800'
+                      }">
+                        ${isRight ? 'Benar! ' : `Kurang tepat (Kunci: ${item.correct}). `}${item.explain}
+                      </p>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon bg-waveblue-600 text-white font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="resetExam()"
+              style="--glow: rgba(232, 121, 249, 0.95);"
+              class="btn-neon bg-spectrum-600 text-white font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+            >
+              ULANGI UJIAN
+            </button>
+            <button
+              type="button"
+              onclick="gradeExam()"
+              style="--glow: rgba(250, 204, 21, 0.95);"
+              class="btn-neon bg-prismgold-400 text-slate-950 font-display font-bold px-6 py-3 rounded-2xl cursor-pointer"
+            >
+              HITUNG NILAI AKHIR
+            </button>
+          </div>
+        </div>
+      </div>
+      `;
+    }
+
+    function chooseExamAnswer(idx, letter) {
+      state.quiz.answers[idx] = letter;
+      const right = EXAM_QUESTIONS[idx].correct === letter;
+      playSound(right ? 'correct' : 'wrong');
+      render();
+    }
+
+    function gradeExam() {
+      state.quiz.submitted = true;
+      playSound('victory');
+      render();
+      showToast('Nilai Ujian Lencana telah dihitung!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExam() {
+      state.quiz.answers = {};
+      state.quiz.submitted = false;
+      playSound('click');
+      render();
+      showToast('Ujian Lencana diulang dari awal.');
+    }
+
+    // =======================================================================
+    // 13B. HALAMAN PROFIL PENGEMBANG
+    // =======================================================================
+    function renderDeveloperProfile() {
+      return `
+      <div class="space-y-6">
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-3 border-spectrum-500 shadow-md space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-slate-100">
+            <div>
+              <span class="inline-block bg-purple-100 text-spectrum-600 font-extrabold text-xs px-3 py-1 rounded-full">
+                IDENTITAS PEMBUAT MPI
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">
+                Profil Pengembang
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('closing')"
+              style="--glow: rgba(250, 204, 21, 0.9);"
+              class="btn-neon bg-prismgold-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl cursor-pointer self-start sm:self-auto"
+            >
+              Buka Halaman Penutup
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-sky-50 border-2 border-waveblue-300 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-waveblue-700">Nama</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">Jasmine Azahra Syifa</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-prismgold-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-amberpulse-600">NPM</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">25144600013</p>
+            </div>
+            <div class="bg-purple-50 border-2 border-spectrum-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-spectrum-600">Kelas</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">A6-25</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('menu')"
+            style="--glow: rgba(37, 99, 235, 0.85);"
+            class="btn-neon bg-waveblue-600 text-white font-display font-bold px-5 py-3 rounded-2xl cursor-pointer"
+          >
+            BALIK KE KONSOL
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('closing')"
+            style="--glow: rgba(232, 121, 249, 0.95);"
+            class="btn-neon bg-spectrum-600 text-white font-display font-bold px-6 py-3 rounded-2xl cursor-pointer"
+          >
+            Lanjut ke Halaman Penutup ➔
+          </button>
+        </div>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 14. HALAMAN 10: HALAMAN PENUTUP & PROFIL PENGEMBANG
+    // =======================================================================
+    function renderClosing() {
+      return `
+      <div class="space-y-7">
+        <section class="bg-gradient-to-br from-waveblue-600 via-spectrum-600 to-prismgold-400 rounded-[28px] p-1.5 shadow-xl">
+          <div class="bg-white rounded-[23px] p-6 sm:p-8 md:p-10 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-prismgold-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-slate-900">
+              <span class="beacon-dot" style="background:#059669; box-shadow:0 0 8px #34D399;"></span>
+              <span>PETUALANGAN SELESAI</span>
+            </div>
+
+            <h2 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl text-slate-900 leading-tight max-w-4xl mx-auto">
+              HEBAT! KAMU SUDAH MENGUASAI RAHASIA BUNYI, CAHAYA &amp; OPTIK LOKAL!
+            </h2>
+
+            <p class="max-w-2xl mx-auto text-slate-700 font-bold text-sm sm:text-lg">
+              Peserta didik telah mengamati gelombang bunyi ala sound meter, pembiasan &amp; spektrum prisma, instrumen optik/lokal, 3 permainan seru, dan ujian lencana!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center max-w-4xl mx-auto pt-1">
+              <div class="bg-amber-50 border-3 border-prismgold-400 rounded-3xl p-4">
+                ${svgTrophyWavePrism()}
+                <p class="font-display font-bold text-lg text-amberpulse-600 mt-1">Piala Gelombang &amp; Spektrum</p>
+              </div>
+              <div class="bg-sky-50 border-3 border-waveblue-400 rounded-3xl p-4">
+                ${svgHeroSoundPrism()}
+                <p class="font-display font-bold text-lg text-waveblue-700 mt-1">Penjelajah Bunyi &amp; Cahaya</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('menu')"
+                style="--glow: rgba(250, 204, 21, 0.98);"
+                class="btn-neon btn-beacon inline-flex items-center gap-3 bg-gradient-to-r from-prismgold-400 via-prismgold-300 to-waveblue-400 text-slate-950 font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-3xl cursor-pointer"
+              >
+                <span class="beacon-dot" style="background:#2563EB; box-shadow:0 0 8px #38BDF8;"></span>
+                <span>BALIK KE KONSOL UTAMA</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFIL PENGEMBANG -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-3 border-spectrum-500 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-slate-100">
+            <div>
+              <span class="inline-block bg-purple-100 text-spectrum-600 font-extrabold text-xs px-3 py-1 rounded-full">
+                IDENTITAS PEMBUAT MPI
+              </span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">
+                Profil Pengembang
+              </h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5">
+            <div class="bg-sky-50 border-2 border-waveblue-300 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-waveblue-700">Nama</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">Jasmine Azahra Syifa</p>
+            </div>
+            <div class="bg-amber-50 border-2 border-prismgold-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-amberpulse-600">NPM</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">25144600013</p>
+            </div>
+            <div class="bg-purple-50 border-2 border-spectrum-400 rounded-2xl p-4">
+              <p class="text-xs font-extrabold uppercase text-spectrum-600">Kelas</p>
+              <p class="font-display font-bold text-xl text-slate-900 mt-1">A6-25</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      `;
+    }
+
+    // =======================================================================
+    // 15. UTILITAS & INISIALISASI
+    // =======================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
